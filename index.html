@@ -2,543 +2,2263 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>oriFOLDmi – Learn origami, one calm fold at a time</title>
-<meta name="description" content="oriFOLDmi is a demo origami-lessons website: The Basics are free, Intermediate and Advanced are unlocked with a simulated one-time coffee.">
+<meta name="description" content="oriFOLDmi is a calm, step-by-step origami lessons website: The Basics are free, Intermediate and Advanced unlock with a simulated one-time coffee.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --teal:#006A6F; --teal-dark:#00555A; --charcoal:#3D3D3D; --mint:#A8E6DD;
-  --amber:#E8A33D; --amber-dark:#D2902C; --cream:#F4F1EA; --line:#E2E8F0;
-  --off:#F8F9FA; --t1:#B4EDE5; --t2:#8BD6CB; --t3:#6CB8AC; --muted:#5A6570;
-  --radius:14px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--charcoal);background:#fff;line-height:1.6;font-size:17px}
-h1,h2,h3{font-family:"Exo 2",Inter,system-ui,sans-serif;color:var(--charcoal);line-height:1.2;margin:0 0 .5em}
-h1{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:700}
-h2{font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700}
-h3{font-size:1.2rem;font-weight:600}
-p{margin:0 0 1em}
-a{color:var(--teal)}
-:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1100px;margin:0 auto;padding:0 22px}
-.sr{position:absolute;left:-9999px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--teal);color:#fff;padding:10px 16px;z-index:100}
-.skip:focus{left:10px;top:10px}
+  :root {
+    --teal: #006A6F;
+    --teal-dark: #004E52;
+    --teal-soft: #E5F4F2;
+    --mint: #A8E6DD;
+    --mint-mid: #7CCBC0;
+    --mint-deep: #4A9D92;
+    --ink: #243038;
+    --muted: #55626D;
+    --paper-bg: #F3EFE8;
+    --paper-alt: #FAF8F4;
+    --paper-back: #F6F1E6;
+    --card: #FFFFFF;
+    --amber: #E8A33D;
+    --amber-dark: #D18C27;
+    --line: #E0DDD5;
+    --line-strong: #C9C4B8;
+    --shadow-sm: 0 2px 8px rgba(36, 48, 56, 0.05);
+    --shadow-md: 0 10px 28px rgba(36, 48, 56, 0.08);
+    --shadow-lg: 0 18px 44px rgba(36, 48, 56, 0.14);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
 
-/* demo banner */
-.demo{background:var(--charcoal);color:#fff;font-size:.88rem;text-align:center;padding:8px 14px}
-.demo strong{color:var(--mint)}
+  * {
+    box-sizing: border-box;
+  }
 
-/* navbar */
-header.nav{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:8px 22px;max-width:1100px;margin:0 auto}
-.brand img{display:block;height:64px;width:auto}
-nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
-nav a{display:inline-block;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--charcoal);font-weight:500;font-size:.98rem}
-nav a:hover{background:rgba(168,230,221,.55)}
-nav a.cta{background:var(--teal);color:#fff}
-nav a.cta:hover{background:var(--teal-dark)}
+  html {
+    scroll-behavior: smooth;
+  }
 
-/* hero */
-.hero{background:var(--off);border-bottom:1px solid var(--line)}
-.hero-in{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:56px 22px;max-width:1100px;margin:0 auto}
-.eyebrow{display:inline-block;background:var(--mint);color:var(--charcoal);font-weight:600;font-size:.82rem;padding:4px 12px;border-radius:999px;margin-bottom:14px;letter-spacing:.02em}
-.lead{font-size:1.15rem;color:var(--muted);max-width:34em}
-.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.btn{font:inherit;font-weight:600;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-size:1rem}
-.btn-primary{background:var(--teal);color:#fff}
-.btn-primary:hover{background:var(--teal-dark)}
-.btn-ghost{background:#fff;color:var(--teal);border:2px solid var(--teal)}
-.btn-ghost:hover{background:var(--mint)}
-.btn-unlock{background:var(--amber);color:var(--charcoal)}
-.btn-unlock:hover{background:var(--amber-dark)}
-.btn-sm{padding:9px 16px;font-size:.93rem}
-.hero-art{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-.hero-art svg{width:100%;height:auto;display:block}
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background-color: var(--paper-alt);
+    background-image:
+      radial-gradient(rgba(0, 106, 111, 0.035) 1px, transparent 0),
+      radial-gradient(rgba(36, 48, 56, 0.025) 1px, transparent 0);
+    background-size: 28px 28px;
+    background-position: 0 0, 14px 14px;
+    line-height: 1.62;
+    font-size: 16.5px;
+    overflow-x: hidden;
+  }
 
-section{padding:56px 0}
-section.alt{background:var(--off);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.sec-head{max-width:40em;margin-bottom:28px}
-.sec-head p{color:var(--muted)}
+  h1, h2, h3, h4 {
+    font-family: 'Exo 2', 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    line-height: 1.2;
+    margin: 0 0 0.5em;
+  }
 
-/* level cards */
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.level{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column}
-.level p{color:var(--muted);flex:1}
-.badge{display:inline-block;font-weight:600;font-size:.8rem;padding:4px 12px;border-radius:999px;margin-bottom:12px;align-self:flex-start}
-.b-basic{background:var(--mint);color:var(--charcoal)}
-.b-mid{background:var(--t3);color:var(--charcoal)}
-.b-adv{background:var(--teal);color:#fff}
-.price{font-family:"Exo 2",sans-serif;font-weight:700;font-size:1.5rem;margin:0 0 10px}
-.price small{font-family:Inter,sans-serif;font-weight:500;font-size:.85rem;color:var(--muted)}
-.status{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.92rem;color:var(--teal)}
+  h1 {
+    font-size: clamp(2.05rem, 4.4vw, 3.15rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
 
-/* lesson cards */
-.lvl-block{margin-bottom:38px}
-.lvl-title{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.lvl-title h3{margin:0;font-size:1.35rem}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:block;width:100%}
-.card:hover{border-color:var(--teal);box-shadow:0 6px 18px rgba(0,106,111,.12)}
-.thumb{background:var(--off);border-radius:10px;padding:10px;margin-bottom:10px}
-.thumb svg{width:100%;height:150px;display:block}
-.card h4{font-family:"Exo 2",sans-serif;font-size:1.1rem;margin:0 0 2px}
-.meta{font-size:.88rem;color:var(--muted)}
-.locked .thumb{filter:grayscale(.85);opacity:.55}
-.lock{z-index:2;position:absolute;top:22px;right:22px;background:var(--amber);color:var(--charcoal);font-weight:600;font-size:.8rem;padding:5px 10px;border-radius:999px;display:flex;gap:6px;align-items:center}
+  h2 {
+    font-size: clamp(1.55rem, 3vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
 
-/* viewer */
-#viewer{display:none;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-top:10px;scroll-margin-top:96px}
-#viewer.open{display:block}
-.v-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:6px}
-.steps{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;margin:18px 0}
-.step{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff;position:relative}
-.step svg{width:100%;height:150px;display:block;background:#FBFDFD;border-radius:8px}
-.step .n{position:absolute;top:8px;left:8px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--charcoal);background:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:600}
-.step p{font-size:.9rem;margin:8px 2px 2px;line-height:1.45}
-.note{background:var(--cream);border-radius:10px;padding:10px 14px;font-size:.9rem}
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
 
-#lessons{scroll-margin-top:84px}
-.lessons-sec{padding:56px 0 0}
-#lessonsHead .sec-head{margin-bottom:40px}
-#viewer.open{margin:0 0 56px}
-.band{position:relative;padding:72px 0 80px;border-top:8px solid var(--ac);scroll-margin-top:76px}
-.band-basic{--ac:#A8E6DD;background:#F8F9FA}
-.band-mid{--ac:#6CB8AC;background:#E9F7F4}
-.band-adv{--ac:#006A6F;background:#F4F1EA}
-.band-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
-.band-head h3{font-size:clamp(1.6rem,3vw,2.2rem);margin:6px 0 6px}
-.band-head .bd{color:var(--muted);margin:0;max-width:34em}
-.band-head .lvno{font-family:"Exo 2",sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.band-act{display:flex;align-items:center;gap:10px}
-.band .card{border-top:4px solid var(--ac)}
-.crumb{font-size:.9rem;color:var(--muted);margin-bottom:14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.crumb strong{color:var(--charcoal)}
-.crumb .lk{background:none;border:0;padding:0;font:inherit;color:var(--teal);text-decoration:underline;cursor:pointer}
-.lnav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
-.lnav .mid{order:0}
-.totop{position:fixed;left:18px;bottom:22px;z-index:60;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:11px 16px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.2);display:none}
-.totop:hover{background:var(--teal-dark)}
-/* how */
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pt{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-.pt .ic{width:42px;height:42px;border-radius:50%;background:var(--mint);display:flex;align-items:center;justify-content:center;font-family:"Exo 2";font-weight:700;margin-bottom:10px}
+  p {
+    margin: 0 0 1em;
+  }
 
-footer{background:var(--charcoal);color:#E7E7E7;padding:34px 0;font-size:.92rem}
-footer a{color:var(--mint)}
-footer .row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.linkbtn{background:none;border:0;color:var(--mint);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+  a {
+    color: var(--teal);
+  }
 
-/* dialog */
-dialog{border:0;border-radius:var(--radius);padding:26px;max-width:440px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.25);color:var(--charcoal)}
-dialog::backdrop{background:rgba(61,61,61,.55)}
-dialog h3{margin-bottom:6px}
-.amt{font-family:"Exo 2";font-weight:700;font-size:1.8rem;margin:4px 0 10px}
-.demo-box{background:var(--cream);border-radius:10px;padding:10px 14px;font-size:.92rem;margin:12px 0 18px}
-.dlg-btns{display:flex;gap:10px;flex-wrap:wrap}
-#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--charcoal);color:#fff;padding:12px 20px;border-radius:999px;font-weight:500;display:none;z-index:200;max-width:90%}
+  :focus-visible {
+    outline: 3px solid var(--teal);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
 
-@media(max-width:860px){
-  .hero-in{grid-template-columns:1fr;padding:36px 22px}
-  .levels,.cards,.three{grid-template-columns:1fr}
-  .band{padding:52px 0 58px}
-  .brand img{height:52px}
-  nav ul{gap:2px}
-  nav a{padding:8px 10px;font-size:.92rem}
-}
-@media(max-width:600px){nav li:nth-child(1),nav li:nth-child(3){display:none}}
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 22px;
+  }
+
+  .skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    background: var(--teal);
+    color: #fff;
+    padding: 10px 16px;
+    z-index: 200;
+    border-radius: 0 0 10px 0;
+    font-weight: 600;
+  }
+
+  .skip:focus {
+    left: 10px;
+    top: 10px;
+  }
+
+  /* Header & Responsive Navigation (all items preserved on mobile) */
+  header.nav {
+    background: rgba(243, 239, 232, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+  }
+
+  .nav-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 22px;
+    max-width: 1120px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 5px rgba(0, 106, 111, 0.16));
+  }
+
+  .brand-word {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.38rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .brand-word span {
+    color: var(--teal);
+  }
+
+  nav ul {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 9px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--ink);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: background-color 0.18s ease, color 0.18s ease;
+  }
+
+  nav a:hover {
+    background: rgba(168, 230, 221, 0.55);
+  }
+
+  nav a.cta {
+    background: var(--teal);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(0, 106, 111, 0.22);
+  }
+
+  nav a.cta:hover {
+    background: var(--teal-dark);
+  }
+
+  /* Hero Section */
+  .hero {
+    background: linear-gradient(180deg, #F5F2EB 0%, #FAF8F4 100%);
+    border-bottom: 1px solid var(--line);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-in {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 38px;
+    align-items: center;
+    padding: 58px 22px 64px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--mint);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.82rem;
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+    letter-spacing: 0.02em;
+  }
+
+  .lead {
+    font-size: 1.12rem;
+    color: var(--muted);
+    max-width: 34em;
+    margin-bottom: 0;
+  }
+
+  .btns {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 26px;
+  }
+
+  .btn {
+    font: inherit;
+    font-weight: 600;
+    border: 0;
+    border-radius: 999px;
+    padding: 12px 22px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.98rem;
+    white-space: nowrap;
+    transition: transform 0.15s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 106, 111, 0.22);
+  }
+
+  .btn-primary:hover {
+    background: var(--teal-dark);
+  }
+
+  .btn-ghost {
+    background: #fff;
+    color: var(--teal);
+    border: 1.5px solid var(--teal);
+  }
+
+  .btn-ghost:hover {
+    background: var(--teal-soft);
+  }
+
+  .btn-unlock {
+    background: var(--amber);
+    color: var(--ink);
+    box-shadow: 0 3px 10px rgba(232, 163, 61, 0.26);
+  }
+
+  .btn-unlock:hover {
+    background: var(--amber-dark);
+  }
+
+  .btn-sm {
+    padding: 9px 16px;
+    font-size: 0.91rem;
+  }
+
+  /* Hero Editorial Paper Art Frame */
+  .hero-art {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 18px;
+    box-shadow: var(--shadow-md);
+    position: relative;
+  }
+
+  .hero-art::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px dashed rgba(0, 106, 111, 0.16);
+    border-radius: 16px;
+    pointer-events: none;
+  }
+
+  .hero-art svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 14px;
+  }
+
+  section {
+    padding: 64px 0;
+  }
+
+  .sec-head {
+    max-width: 42em;
+    margin-bottom: 32px;
+  }
+
+  .sec-head p {
+    color: var(--muted);
+    margin-bottom: 0;
+  }
+
+  /* Three Levels Section */
+  .levels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .level {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .level:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .level p {
+    color: var(--muted);
+    flex: 1;
+  }
+
+  .badge {
+    display: inline-block;
+    font-weight: 600;
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+    align-self: flex-start;
+    letter-spacing: 0.01em;
+  }
+
+  .b-basic {
+    background: var(--mint);
+    color: var(--ink);
+  }
+
+  .b-mid {
+    background: #8BD6CB;
+    color: var(--ink);
+  }
+
+  .b-adv {
+    background: var(--teal);
+    color: #fff;
+  }
+
+  .price {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-size: 1.55rem;
+    margin: 0 0 10px;
+    color: var(--ink);
+  }
+
+  .price small {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: var(--teal);
+  }
+
+  /* Lessons Section & Level Bands */
+  #lessons {
+    scroll-margin-top: 84px;
+  }
+
+  .lessons-sec {
+    padding: 64px 0 0;
+  }
+
+  #lessonsHead .sec-head {
+    margin-bottom: 36px;
+  }
+
+  .band {
+    position: relative;
+    padding: 64px 0 72px;
+    border-top: 6px solid var(--ac);
+    scroll-margin-top: 76px;
+  }
+
+  .band-basic {
+    --ac: #8BD6CB;
+    background: #F4F2EC;
+  }
+
+  .band-mid {
+    --ac: #57ADA1;
+    background: #E8F4F1;
+  }
+
+  .band-adv {
+    --ac: #006A6F;
+    background: #EFECE4;
+  }
+
+  .band-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .band-head h3 {
+    font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+    margin: 4px 0 6px;
+  }
+
+  .band-head .bd {
+    color: var(--muted);
+    margin: 0;
+    max-width: 36em;
+  }
+
+  .band-head .lvno {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  .band-act {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--ac);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--teal);
+    box-shadow: var(--shadow-md);
+  }
+
+  .thumb {
+    background: radial-gradient(circle at 50% 44%, #FFFFFF 0%, #F5F2EA 100%);
+    border: 1px solid rgba(224, 221, 213, 0.7);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .thumb svg {
+    width: 100%;
+    height: 172px;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+
+  .card:hover .thumb svg {
+    transform: scale(1.03);
+  }
+
+  .card h4 {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 1.15rem;
+    margin: 0 0 4px;
+  }
+
+  .meta {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .locked .thumb {
+    filter: saturate(0.25) opacity(0.68);
+  }
+
+  .lock {
+    z-index: 2;
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    background: var(--amber);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.78rem;
+    padding: 5px 11px;
+    border-radius: 999px;
+    display: inline-flex;
+    gap: 5px;
+    align-items: center;
+    white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(36, 48, 56, 0.14);
+  }
+
+  /* Step-by-Step Interactive Viewer */
+  #viewer {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    margin: 0 0 64px;
+    scroll-margin-top: 96px;
+    box-shadow: var(--shadow-md);
+  }
+
+  #viewer.open {
+    display: block;
+  }
+
+  .crumb {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .crumb strong {
+    color: var(--ink);
+  }
+
+  .crumb .lk {
+    background: none;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    color: var(--teal);
+    font-weight: 500;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .v-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  /* Fold Symbol Legend Bar */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    background: var(--paper-bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-size: 0.84rem;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+  }
+
+  .swatch {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1.2px solid var(--ink);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  .swatch-front {
+    background: #8BD6CB;
+  }
+
+  .swatch-back {
+    background: #F6F1E6;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 18px;
+    margin: 18px 0 22px;
+  }
+
+  .step {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 12px;
+    background: #FFFFFF;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .step.final-step {
+    border-color: var(--teal);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F2FAF8 100%);
+  }
+
+  .step svg {
+    width: 100%;
+    height: 176px;
+    display: block;
+    background: #FAF8F3;
+    border: 1px solid rgba(224, 221, 213, 0.65);
+    border-radius: 10px;
+  }
+
+  .step .n {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 7px;
+    border-radius: 999px;
+    border: 1.5px solid var(--ink);
+    background: #FFFFFF;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    box-shadow: 0 2px 6px rgba(36, 48, 56, 0.1);
+    z-index: 2;
+  }
+
+  .step.final-step .n {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+  }
+
+  .step p {
+    font-size: 0.91rem;
+    margin: 10px 2px 2px;
+    line-height: 1.48;
+    color: var(--ink);
+  }
+
+  .note {
+    background: var(--paper-bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .lnav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* How It Works */
+  .three {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+
+  .pt {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pt .ic {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+  }
+
+  .pt p {
+    color: var(--muted);
+    margin-bottom: 0;
+  }
+
+  /* Footer */
+  footer {
+    background: var(--ink);
+    color: #E2E6E9;
+    padding: 38px 0;
+    font-size: 0.92rem;
+  }
+
+  footer a {
+    color: var(--mint);
+  }
+
+  footer .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+
+  .linkbtn {
+    background: none;
+    border: 1px solid rgba(168, 230, 221, 0.45);
+    border-radius: 999px;
+    color: var(--mint);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 7px 14px;
+    transition: background-color 0.18s ease;
+  }
+
+  .linkbtn:hover {
+    background: rgba(168, 230, 221, 0.14);
+  }
+
+  /* Unlock Dialog */
+  dialog {
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 28px;
+    max-width: 450px;
+    width: calc(100% - 32px);
+    box-shadow: var(--shadow-lg);
+    color: var(--ink);
+    background: var(--card);
+  }
+
+  dialog::backdrop {
+    background: rgba(36, 48, 56, 0.58);
+    backdrop-filter: blur(3px);
+  }
+
+  dialog h3 {
+    margin-bottom: 6px;
+  }
+
+  .amt {
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 700;
+    font-size: 1.85rem;
+    color: var(--teal);
+    margin: 4px 0 10px;
+  }
+
+  .demo-box {
+    background: var(--paper-bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 0.92rem;
+    margin: 14px 0 20px;
+  }
+
+  .dlg-btns {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  #toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.94rem;
+    display: none;
+    z-index: 200;
+    max-width: 92%;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .totop {
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    z-index: 60;
+    background: var(--teal);
+    color: #fff;
+    border: 0;
+    border-radius: 999px;
+    padding: 11px 16px;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    display: none;
+  }
+
+  .totop:hover {
+    background: var(--teal-dark);
+  }
+
+  @media (max-width: 880px) {
+    .hero-in {
+      grid-template-columns: 1fr;
+      padding: 40px 22px 48px;
+      gap: 28px;
+    }
+
+    .levels, .cards, .three {
+      grid-template-columns: 1fr;
+    }
+
+    .band {
+      padding: 48px 0 56px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .nav-in {
+      padding: 10px 16px;
+      gap: 10px;
+    }
+
+    nav ul {
+      width: 100%;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    nav a {
+      padding: 7px 10px;
+      font-size: 0.88rem;
+    }
+
+    #viewer {
+      padding: 18px;
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- Shared SVG Markers & Paper Gradients -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <path d="M0,1 L9,5 L0,9 z" fill="#3D3D3D"/>
+    <!-- Standard Valley Fold Arrowhead -->
+    <marker id="arr-fold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M1,1.5 L9,5 L1,8.5 L3,5 Z" fill="#006A6F"/>
     </marker>
+    <!-- Unfold Hollow Arrowhead -->
+    <marker id="arr-unfold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1,1.5 L9,5 L1,8.5 Z" fill="#FFFFFF" stroke="#006A6F" stroke-width="1.3"/>
+    </marker>
+    <!-- Soft Paper Drop Shadow Filter -->
+    <filter id="paper-shadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="3.5" stdDeviation="3" flood-color="#243038" flood-opacity="0.14"/>
+    </filter>
+    <!-- Subtle Inner Fold Shadow -->
+    <filter id="fold-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1.5" stdDeviation="1.4" flood-color="#243038" flood-opacity="0.18"/>
+    </filter>
+    <!-- Two-Tone Paper Gradients -->
+    <linearGradient id="g-mint" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BCEFE8"/>
+      <stop offset="100%" stop-color="#8BD6CB"/>
+    </linearGradient>
+    <linearGradient id="g-teal-mid" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#76C5BA"/>
+      <stop offset="100%" stop-color="#4A9D92"/>
+    </linearGradient>
+    <linearGradient id="g-teal-deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E7D82"/>
+      <stop offset="100%" stop-color="#005559"/>
+    </linearGradient>
+    <linearGradient id="g-cream" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FCF9F2"/>
+      <stop offset="100%" stop-color="#EFE8D8"/>
+    </linearGradient>
   </defs>
 </svg>
 
 <header class="nav">
   <div class="nav-in">
-    <a class="brand" href="#top" aria-label="oriFOLDmi home"><img src="data:image/png;base64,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daumewZ1xrL9dGDnf+97eGBA07LbVq9qmbG12apVqzRdi3oeW/PXkVu3bpWZOrZyuazNLO9twvfLjudERERE883g4KDlWSAiIiIiIiIiIiIiIiLCgt4KW2/W8d3vfnfVbbfd9tnvfve7q/YajUVEBDYSISIiIlqABgYGBACMMW0iss4Y0zb9nxMRMSAkIiIiWuDCMPSqujsMQzYJIyIGhERERESLEJvKEBEDQiIiIiIiImJASERERERERAwIiYiIiIiIiAEhERERERERMSAkIiIiIiIiBoRERERERETEgJCIiIiIiIgYEBIREREREREDQiIiIiIiImJASERERERExICQiIiIiIiIGBASERERERERA0IiIiIiIiJiQEhEREREREQMCImIiIiIiIgBIRERERERETEgJCIiIiIiIgaERERERERExICQiIiIiIiIGBASERERETVFsVg0xWKR61qigxDwFBARERFRS1KVAsqmJP2OJ4MIzBASERER0eJQGBy0ENGy9LuLbhw89pKNnz23HiOq8OwQMSAkIiIiooUaCCqk3N/vXv1f/9V++de/8Ja2zvyPbCY4DgAGhgYszxIRA0IiIiIiWkCKqqZYLJpyf7+DQC//2hdfs+zIrttynZ3/kkQ1zU0GNwBAqXeA5aNE4B5CIiIiIlogDWO2nnaalEQcAFzxtc9dCBO8K8hmzkmqNbg4TtTrN97/h384VhgctOX09xERA0IiIiIiQus2jBlE2fSnDWOu/Gr52WqCd5swWCMiiCYmnar6UHKhiN4EQFavXMn9g0QMCImIiIiolQPB4tCALYkk/YC7dNMXTrEZvMNDXhtms6Y2MeEBQABjrLXVsfEJ2OQbAHSgt9eVeAaJGBASERERUespaL3kswQkV3zp04eho+0qeFwa5rMdtfEJRBOTTkQaTWNcmMvaaGLyex/+g1feXywWjYh4nkUisKkMEREREbVY51AA9RESN7Zd/s0v/iXa2+7K5HJvU3Ud1bHx+r5AgX0kkagqxgIiNwIAenu5riUCM4REREREhNbpHIqBAZT6+x0Ac+XXb3i1ir4zzOWfHE9WUBkdcwKYaVnBqXjQGBNEk5ORh78ZADA0xOwgEQNCIiIiImq5zqE3l9eqMe8OcplnuThBdXTMYd+BYIMPclkbTVbuvO6C/l+qqrBclIgBIRERERFhPveLUSlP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" alt="oriFOLDmi"></a>
-    <nav aria-label="Main">
+    <a class="brand" href="#top" aria-label="oriFOLDmi home">
+      <!-- Crisp Paper-Folded Bird Brand Mark -->
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <polygon points="8,30 24,18 32,32 16,38" fill="#8BD6CB" stroke="#243038" stroke-width="1.6" stroke-linejoin="round"/>
+        <polygon points="24,18 40,10 32,32" fill="#006A6F" stroke="#243038" stroke-width="1.6" stroke-linejoin="round"/>
+        <polygon points="8,30 16,14 24,18" fill="#F6F1E6" stroke="#243038" stroke-width="1.6" stroke-linejoin="round"/>
+        <polygon points="16,14 6,18 13,22" fill="#E8A33D" stroke="#243038" stroke-width="1.5" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand-word">ori<span>FOLD</span>mi</span>
+    </a>
+    <nav aria-label="Main navigation">
       <ul>
         <li><a href="#levels">Levels</a></li>
         <li><a href="#lessons">Lessons</a></li>
         <li><a href="#how">How it works</a></li>
-        <li><a class="cta" href="#lessons" data-start>Start free</a></li>
+        <li><a class="cta" href="#lessons">Start free</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <main id="main">
-<div id="top" class="hero">
-  <div class="hero-in">
-    <div>
-      <span class="eyebrow">Origami for adults</span>
-      <h1>Slow down. Fold something small.</h1>
-      <p class="lead">Mindful, step-by-step origami for grown-ups. Begin with our free Basics, and unfold Intermediate and Advanced lessons when you&rsquo;re ready.</p>
-      <div class="btns">
-        <a class="btn btn-primary" href="#lessons">Start with the Basics, it&rsquo;s free</a>
-        <a class="btn btn-ghost" href="#levels">See the levels</a>
+  <!-- Hero Section -->
+  <div id="top" class="hero">
+    <div class="hero-in">
+      <div>
+        <span class="eyebrow">Origami for adults</span>
+        <h1>Slow down. Fold something small.</h1>
+        <p class="lead">Mindful, step-by-step origami for grown-ups. Begin with our free Basics, and unfold Intermediate and Advanced lessons when you&rsquo;re ready.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="#lessons">Start with the Basics, it&rsquo;s free</a>
+          <a class="btn btn-ghost" href="#levels">See the levels</a>
+        </div>
+      </div>
+
+      <!-- Layered Editorial Paper-Craft Hero Illustration -->
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 360 250">
+          <defs>
+            <radialGradient id="hero-glow" cx="50%" cy="48%" r="54%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="100%" stop-color="#F2EEE5"/>
+            </radialGradient>
+          </defs>
+          <rect width="360" height="250" rx="14" fill="url(#hero-glow)"/>
+
+          <!-- Subtle Crease-Pattern Background Square -->
+          <g opacity="0.55" transform="translate(180, 128) rotate(-8)">
+            <rect x="-82" y="-82" width="164" height="164" rx="4" fill="#FCFBF8" stroke="#D5CFC2" stroke-width="1.2"/>
+            <line x1="-82" y1="-82" x2="82" y2="82" stroke="#C8C1B2" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="82" y1="-82" x2="-82" y2="82" stroke="#C8C1B2" stroke-width="1" stroke-dasharray="4 4"/>
+            <line x1="0" y1="-82" x2="0" y2="82" stroke="#D5CFC2" stroke-width="0.9" stroke-dasharray="2 4"/>
+            <line x1="-82" y1="0" x2="82" y2="0" stroke="#D5CFC2" stroke-width="0.9" stroke-dasharray="2 4"/>
+          </g>
+
+          <!-- Soft Ground Shadow Beneath Crane -->
+          <ellipse cx="182" cy="214" rx="84" ry="11" fill="#243038" opacity="0.09"/>
+
+          <!-- Layered Origami Crane Focal Artwork -->
+          <g filter="url(#paper-shadow)" stroke="#243038" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+            <!-- Far Wing -->
+            <polygon points="175,112 246,42 214,126" fill="url(#g-teal-deep)"/>
+            <!-- Tail -->
+            <polygon points="214,126 278,66 232,142" fill="url(#g-teal-mid)"/>
+            <!-- Center Body Facet -->
+            <polygon points="140,126 175,104 222,126 184,162" fill="url(#g-mint)"/>
+            <polygon points="184,162 222,126 232,142" fill="#6BBFB3"/>
+            <!-- Neck -->
+            <polygon points="140,126 106,68 122,64 156,118" fill="url(#g-cream)"/>
+            <!-- Head & Beak -->
+            <polygon points="106,68 78,84 114,80 122,64" fill="url(#g-teal-mid)"/>
+            <!-- Near Wing (Foreground) -->
+            <polygon points="154,122 132,34 208,128 176,152" fill="url(#g-cream)"/>
+            <!-- Wing Crease Accent -->
+            <line x1="154" y1="122" x2="176" y2="152" stroke="#243038" stroke-width="1.1"/>
+            <line x1="158" y1="115" x2="188" y2="124" stroke="#8BD6CB" stroke-width="1.2" stroke-dasharray="3 3"/>
+          </g>
+
+          <!-- Delicate Floating Paper Accent Diamond -->
+          <g transform="translate(64, 52) rotate(-14)" filter="url(#fold-shadow)">
+            <polygon points="0,-16 14,0 0,16 -14,0" fill="#A8E6DD" stroke="#243038" stroke-width="1.2" stroke-linejoin="round"/>
+            <line x1="-14" y1="0" x2="14" y2="0" stroke="#243038" stroke-width="1" stroke-dasharray="3 2"/>
+          </g>
+          <g transform="translate(298, 174) rotate(18)" filter="url(#fold-shadow)">
+            <polygon points="0,-13 11,0 0,13 -11,0" fill="#F6F1E6" stroke="#243038" stroke-width="1.2" stroke-linejoin="round"/>
+            <line x1="0" y1="-13" x2="0" y2="13" stroke="#006A6F" stroke-width="1" stroke-dasharray="3 2"/>
+          </g>
+        </svg>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 300 200">
-        <rect width="300" height="200" rx="10" fill="#F8F9FA"/>
-        <g stroke="#3D3D3D" stroke-width="1.2" stroke-linejoin="round">
-          <polygon points="60,150 120,100 120,150" fill="#B4EDE5"/>
-          <polygon points="120,100 180,100 180,150 120,150" fill="#8BD6CB"/>
-          <polygon points="180,100 240,150 180,150" fill="#6CB8AC"/>
-          <polygon points="120,100 150,45 180,100" fill="#B4EDE5"/>
-          <polygon points="60,150 240,150 210,175 90,175" fill="#6CB8AC"/>
-        </g>
-        <line x1="150" y1="10" x2="150" y2="45" stroke="#CCCCCC" stroke-width="1.5"/>
-      </svg>
-    </div>
   </div>
-</div>
 
-<section id="levels" aria-labelledby="lv-h">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 id="lv-h">Three levels, one gentle path</h2>
-      <p>Start free. When you want more, each level unlocks separately with a one-time &ldquo;coffee&rdquo;. In this demo the unlock is simulated.</p>
+  <!-- Levels Overview -->
+  <section id="levels" aria-labelledby="lv-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="lv-h">Three levels, one gentle path</h2>
+        <p>Start free. When you want more, each level unlocks separately with a one-time &ldquo;coffee&rdquo;. In this demo the unlock is simulated.</p>
+      </div>
+      <div class="levels" id="levelCards"></div>
     </div>
-    <div class="levels" id="levelCards"></div>
-  </div>
-</section>
+  </section>
 
-<section id="lessons" class="lessons-sec" aria-labelledby="ls-h">
-  <div class="wrap" id="lessonsHead">
-    <div class="sec-head">
-      <h2 id="ls-h">Lessons</h2>
-      <p>Choose a model to see its folding steps. Each level has 3 sample lessons in this demo.</p>
+  <!-- Lessons Section -->
+  <section id="lessons" class="lessons-sec" aria-labelledby="ls-h">
+    <div class="wrap" id="lessonsHead">
+      <div class="sec-head">
+        <h2 id="ls-h">Lessons</h2>
+        <p>Choose a model to see its folding steps. Each level has 3 sample lessons in this demo.</p>
+      </div>
     </div>
-  </div>
-  <div id="lessonList"></div>
-  <div class="wrap"><div id="viewer" tabindex="-1" aria-live="polite"></div></div>
-</section>
+    <div id="lessonList"></div>
+    <div class="wrap">
+      <div id="viewer" tabindex="-1" aria-live="polite"></div>
+    </div>
+  </section>
 
-<section id="how" aria-labelledby="hw-h">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="hw-h">How it works</h2></div>
-    <div class="three">
-      <div class="pt"><div class="ic">1</div><h3>Pick a lesson</h3><p>Every lesson shows numbered steps in boxes, with dashed fold lines and arrows.</p></div>
-      <div class="pt"><div class="ic">2</div><h3>Fold at your pace</h3><p>Any square sheet will do. Thin paper is kinder to beginners.</p></div>
-      <div class="pt"><div class="ic">3</div><h3>Unlock when ready</h3><p>Intermediate is SGD&nbsp;1.99 and Advanced is SGD&nbsp;2.99, each a one-time demo unlock.</p></div>
+  <!-- How It Works -->
+  <section id="how" aria-labelledby="hw-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="hw-h">How it works</h2>
+      </div>
+      <div class="three">
+        <div class="pt">
+          <div class="ic">1</div>
+          <h3>Pick a lesson</h3>
+          <p>Every lesson shows numbered steps in boxes, with dashed valley-fold lines, mountain creases, and clear fold arrows.</p>
+        </div>
+        <div class="pt">
+          <div class="ic">2</div>
+          <h3>Fold at your pace</h3>
+          <p>Any square sheet will do. Two-tone origami paper (colored front, white or cream back) makes the steps easiest to follow.</p>
+        </div>
+        <div class="pt">
+          <div class="ic">3</div>
+          <h3>Unlock when ready</h3>
+          <p>Intermediate is SGD&nbsp;1.99 and Advanced is SGD&nbsp;2.99, each a one-time demo unlock.</p>
+        </div>
+      </div>
+      <p style="margin-top:26px" class="note"><strong>Questions?</strong> Use the chat bubble at the bottom right. Our assistant answers from our FAQ and will say so if it does not know.</p>
     </div>
-    <p style="margin-top:26px" class="note"><strong>Questions?</strong> Use the chat bubble at the bottom right. Our assistant answers from our FAQ and will say so if it does not know.</p>
-  </div>
-</section>
+  </section>
 </main>
 
 <footer>
   <div class="wrap row">
     <div>
-      <strong>oriFOLDmi</strong> · Demo project for a Generative AI module.<br>
+      <strong>oriFOLDmi</strong> &middot; Demo project for a Generative AI module.<br>
       All content, prices and payments are made up. Contact: <a href="mailto:hello@example.com">hello@example.com</a>
     </div>
-    <div><button class="linkbtn" id="resetDemo" type="button">Reset demo unlocks</button></div>
+    <div>
+      <button class="linkbtn" id="resetDemo" type="button">Reset demo unlocks</button>
+    </div>
   </div>
 </footer>
 
+<!-- Simulated Coffee Unlock Dialog -->
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <h3 id="dlgTitle">Demo unlock</h3>
   <div class="amt" id="dlgAmt"></div>
   <p id="dlgText">One-time unlock, shown as buying us a coffee.</p>
-  <div class="demo-box"><strong>This is a demo.</strong> No real payment is taken and no card or personal details are needed. Press Confirm to simulate the unlock.</div>
+  <div class="demo-box">
+    <strong>This is a demo.</strong> No real payment is taken and no card or personal details are needed. Press Confirm to simulate the unlock.
+  </div>
   <div class="dlg-btns">
     <button class="btn btn-primary" id="dlgOk" type="button">Confirm demo unlock</button>
     <button class="btn btn-ghost" id="dlgCancel" type="button">Cancel</button>
   </div>
 </dialog>
+
 <div id="toast" role="status"></div>
 <button class="totop" id="toTop" type="button" aria-label="Back to top">&uarr; Top</button>
 
-<!-- Tidio chat code goes here, just above </body>:
-<script src="//code.tidio.co/your-code.js" async></script>
--->
-
 <script>
-(function(){
-"use strict";
+(function () {
+  "use strict";
 
-/* ---------- geometry helpers ---------- */
-const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
-const bbox=p=>{const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);return{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}};
-const clamp=v=>Math.max(5,Math.min(95,v));
+  /* --------------------------------------------------------------------------
+   * 1. HIGH-CRAFT LAYERED FINISHED ORIGAMI ILLUSTRATIONS (120x110 viewBox)
+   *    Designed with front/back paper contrast, fold creases, and soft shadows.
+   * -------------------------------------------------------------------------- */
+  const FINISHED_ART = {
+    boat: `
+      <ellipse cx="60" cy="94" rx="44" ry="6" fill="#243038" opacity="0.1"/>
+      <g filter="url(#paper-shadow)" stroke="#243038" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Back Hull Rim -->
+        <polygon points="14,68 106,68 92,76 28,76" fill="url(#g-teal-deep)"/>
+        <!-- Left Sail Facet -->
+        <polygon points="60,20 60,68 24,68" fill="url(#g-mint)"/>
+        <!-- Right Sail Facet (Shaded) -->
+        <polygon points="60,20 96,68 60,68" fill="url(#g-teal-mid)"/>
+        <!-- Center Mast Crease Highlight -->
+        <line x1="60" y1="20" x2="60" y2="68" stroke="#243038" stroke-width="1.2"/>
+        <!-- Front Hull -->
+        <polygon points="10,66 110,66 90,91 30,91" fill="url(#g-cream)"/>
+        <!-- Hull Center Fold Line -->
+        <line x1="60" y1="66" x2="60" y2="91" stroke="#B8B0A0" stroke-width="1.1" stroke-dasharray="3 2.5"/>
+      </g>
+    `,
+    cup: `
+      <ellipse cx="60" cy="96" rx="32" ry="5.5" fill="#243038" opacity="0.1"/>
+      <g filter="url(#paper-shadow)" stroke="#243038" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Back Rim Flap -->
+        <polygon points="24,26 96,26 88,18 32,18" fill="url(#g-teal-deep)"/>
+        <!-- Cup Body -->
+        <polygon points="24,26 96,26 82,92 38,92" fill="url(#g-mint)"/>
+        <!-- Diagonal Folded Left Wing -->
+        <polygon points="24,26 89,58 38,92" fill="url(#g-teal-mid)"/>
+        <!-- Diagonal Folded Right Wing -->
+        <polygon points="96,26 82,92 31,58" fill="#9CE0D6" opacity="0.92"/>
+        <!-- Front Folded-Down Rim Cuff -->
+        <polygon points="24,26 96,26 86,43 34,43" fill="url(#g-cream)"/>
+      </g>
+    `,
+    fox: `
+      <ellipse cx="60" cy="98" rx="30" ry="5" fill="#243038" opacity="0.1"/>
+      <g filter="url(#paper-shadow)" stroke="#243038" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Main Face -->
+        <polygon points="24,22 46,42 74,42 96,22 90,64 60,94 30,64" fill="url(#g-mint)"/>
+        <!-- Left Ear Inner Fold -->
+        <polygon points="24,22 46,42 27,54" fill="url(#g-teal-mid)"/>
+        <!-- Right Ear Inner Fold -->
+        <polygon points="96,22 74,42 93,54" fill="url(#g-teal-mid)"/>
+        <!-- Cream Cheek Flaps -->
+        <polygon points="27,54 52,78 60,94 30,64" fill="url(#g-cream)"/>
+        <polygon points="93,54 68,78 60,94 90,64" fill="url(#g-cream)"/>
+        <!-- Center Forehead Crease -->
+        <line x1="60" y1="42" x2="60" y2="82" stroke="#5EA99E" stroke-width="1" stroke-dasharray="3 2.5"/>
+        <!-- Folded Nose Tip -->
+        <polygon points="52,82 68,82 60,94" fill="url(#g-teal-deep)"/>
+        <!-- Minimalist Calm Eyes -->
+        <path d="M41,60 Q45,56 49,60" fill="none" stroke="#243038" stroke-width="1.6"/>
+        <path d="M71,60 Q75,56 79,60" fill="none" stroke="#243038" stroke-width="1.6"/>
+      </g>
+    `,
+    frog: `
+      <ellipse cx="60" cy="96" rx="38" ry="5.5" fill="#243038" opacity="0.1"/>
+      <g filter="url(#paper-shadow)" stroke="#243038" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Back Jumping Legs -->
+        <polygon points="46,68 24,84 36,92 52,76" fill="url(#g-teal-deep)"/>
+        <polygon points="74,68 96,84 84,92 68,76" fill="url(#g-teal-deep)"/>
+        <!-- Front Legs -->
+        <polygon points="44,44 20,34 26,48 42,54" fill="url(#g-teal-mid)"/>
+        <polygon points="76,44 100,34 94,48 78,54" fill="url(#g-teal-mid)"/>
+        <!-- Torso Diamond -->
+        <polygon points="60,24 82,50 60,78 38,50" fill="url(#g-mint)"/>
+        <!-- Head Ridge -->
+        <polygon points="46,28 60,15 74,28 60,36" fill="url(#g-cream)"/>
+        <!-- Spine Crease -->
+        <line x1="60" y1="15" x2="60" y2="78" stroke="#243038" stroke-width="1.1"/>
+        <!-- Eyes -->
+        <circle cx="50" cy="24" r="2.2" fill="#243038" stroke="none"/>
+        <circle cx="70" cy="24" r="2.2" fill="#243038" stroke="none"/>
+      </g>
+    `,
+    tulip: `
+      <ellipse cx="60" cy="98" rx="28" ry="5" fill="#243038" opacity="0.1"/>
+      <g filter="url(#paper-shadow)" stroke="#243038" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Stem & Leaf -->
+        <polygon points="57,62 63,62 63,95 57,95" fill="url(#g-teal-deep)"/>
+        <polygon points="60,86 88,68 76,88" fill="url(#g-teal-mid)"/>
+        <polygon points="60,89 34,74 46,91" fill="url(#g-mint)"/>
+        <!-- Center Petal -->
+        <polygon points="60,14 76,54 44,54" fill="url(#g-cream)"/>
+        <!-- Left & Right Folded Petals -->
+        <polygon points="34,24 60,64 28,54" fill="url(#g-mint)"/>
+        <polygon points="86,24 60,64 92,54" fill="url(#g-teal-mid)"/>
+        <!-- Inner Petal Overlap -->
+        <polygon points="44,44 60,64 76,44 60,56" fill="#9CE0D6"/>
+      </g>
+    `,
+    lotus: `
+      <ellipse cx="60" cy="95" rx="44" ry="5.5" fill="#243038" opacity="0.1"/>
+      <g filter="url(#paper-shadow)" stroke="#243038" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Outer Base Petals -->
+        <polygon points="12,68 46,84 18,84" fill="url(#g-teal-deep)"/>
+        <polygon points="108,68 74,84 102,84" fill="url(#g-teal-deep)"/>
+        <!-- Mid Petals -->
+        <polygon points="22,42 54,82 18,70" fill="url(#g-teal-mid)"/>
+        <polygon points="98,42 66,82 102,70" fill="url(#g-teal-mid)"/>
+        <!-- Inner Petals -->
+        <polygon points="38,26 58,80 34,64" fill="url(#g-mint)"/>
+        <polygon points="82,26 62,80 86,64" fill="url(#g-mint)"/>
+        <!-- Center Upright Petal -->
+        <polygon points="60,16 73,68 60,84 47,68" fill="url(#g-cream)"/>
+        <line x1="60" y1="16" x2="60" y2="84" stroke="#B8B0A0" stroke-width="1" stroke-dasharray="3 2.5"/>
+      </g>
+    `,
+    crane: `
+      <ellipse cx="60" cy="96" rx="38" ry="5.5" fill="#243038" opacity="0.1"/>
+      <g filter="url(#paper-shadow)" stroke="#243038" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Far Wing -->
+        <polygon points="58,48 88,16 74,54" fill="url(#g-teal-deep)"/>
+        <!-- Tail -->
+        <polygon points="74,54 102,26 82,62" fill="url(#g-teal-mid)"/>
+        <!-- Body -->
+        <polygon points="42,54 58,44 78,54 62,72" fill="url(#g-mint)"/>
+        <!-- Neck -->
+        <polygon points="42,54 26,26 34,24 49,50" fill="url(#g-cream)"/>
+        <!-- Head & Beak -->
+        <polygon points="26,26 14,34 30,32 34,24" fill="url(#g-teal-mid)"/>
+        <!-- Near Wing -->
+        <polygon points="48,52 38,14 72,56 58,68" fill="url(#g-cream)"/>
+        <line x1="48" y1="52" x2="58" y2="68" stroke="#243038" stroke-width="1"/>
+      </g>
+    `,
+    swan: `
+      <ellipse cx="60" cy="96" rx="38" ry="5.5" fill="#243038" opacity="0.1"/>
+      <g filter="url(#paper-shadow)" stroke="#243038" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Tail -->
+        <polygon points="76,66 102,48 88,78" fill="url(#g-teal-deep)"/>
+        <!-- Body Base -->
+        <polygon points="26,68 88,78 72,90 36,88" fill="url(#g-mint)"/>
+        <!-- Folded Wing Layer -->
+        <polygon points="44,64 82,54 74,78 46,78" fill="url(#g-teal-mid)"/>
+        <!-- Graceful Neck -->
+        <polygon points="28,70 32,26 44,24 40,68" fill="url(#g-cream)"/>
+        <!-- Head & Beak -->
+        <polygon points="32,26 16,32 30,38 44,24" fill="url(#g-teal-deep)"/>
+      </g>
+    `,
+    butterfly: `
+      <ellipse cx="60" cy="97" rx="34" ry="5" fill="#243038" opacity="0.1"/>
+      <g filter="url(#paper-shadow)" stroke="#243038" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+        <!-- Upper Wings -->
+        <polygon points="58,52 16,20 26,60 56,58" fill="url(#g-mint)"/>
+        <polygon points="62,52 104,20 94,60 64,58" fill="url(#g-teal-mid)"/>
+        <!-- Wing Inner Creases -->
+        <line x1="58" y1="52" x2="21" y2="40" stroke="#4A9D92" stroke-width="1" stroke-dasharray="3 2"/>
+        <line x1="62" y1="52" x2="99" y2="40" stroke="#004E52" stroke-width="1" stroke-dasharray="3 2"/>
+        <!-- Lower Wings -->
+        <polygon points="58,58 26,64 42,90 58,68" fill="url(#g-cream)"/>
+        <polygon points="62,58 94,64 78,90 62,68" fill="url(#g-cream)"/>
+        <!-- Center Body Pleat -->
+        <polygon points="57,34 63,34 62,82 58,82" fill="url(#g-teal-deep)"/>
+      </g>
+    `
+  };
 
-/* base shapes, drawn in a 100x100 box */
-const P={
-  square:[[16,16],[84,16],[84,84],[16,84]],
-  rectw:[[8,28],[92,28],[92,72],[8,72]],
-  rectt:[[28,8],[72,8],[72,92],[28,92]],
-  diamond:[[50,8],[92,50],[50,92],[8,50]],
-  tri:[[10,80],[90,80],[50,16]],
-  trism:[[22,80],[78,80],[50,30]],
-  kite:[[50,8],[80,44],[50,92],[20,44]],
-  house:[[8,42],[50,14],[92,42],[92,80],[8,80]],
-  hex:[[30,12],[70,12],[92,50],[70,88],[30,88],[8,50]]
-};
+  /* --------------------------------------------------------------------------
+   * 2. ACCURATE STEP-BY-STEP ORIGAMI DIAGRAMS (120x110 viewBox)
+   *    Shows real paper state progression:
+   *    - Teal/Mint (#8BD6CB / #B4EDE5) = Colored front side of paper
+   *    - Cream (#F6F1E6) = Reverse/back side of paper
+   *    - Dashed teal line (#006A6F) = Valley fold (fold toward you)
+   *    - Dash-dot amber/dark line = Mountain fold (fold away)
+   *    - Curved arrows = Exact direction of fold / unfold / flip
+   * -------------------------------------------------------------------------- */
+  const STEP_DIAGRAMS = {
+    /* --- BASICS 1: PAPER BOAT --- */
+    boat_1: `
+      <!-- Rectangular paper (colored side up), fold top half down -->
+      <polygon points="16,22 104,22 104,88 16,88" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="16" y1="55" x2="104" y2="55" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M60,27 Q74,41 60,51" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
+    boat_2: `
+      <!-- Folded half-rectangle, crease vertical center line and unfold -->
+      <polygon points="16,38 104,38 104,76 16,76" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="60" y1="38" x2="60" y2="76" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M92,48 Q76,34 64,48" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M64,65 Q76,78 92,65" fill="none" stroke="#006A6F" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr-unfold)"/>
+    `,
+    boat_3: `
+      <!-- Fold both top corners down to the center crease -->
+      <polygon points="16,34 104,34 104,78 16,78" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="60" y1="34" x2="60" y2="78" stroke="#7A868E" stroke-width="1" stroke-dasharray="2 3"/>
+      <!-- Diagonal valley fold lines -->
+      <line x1="16" y1="68" x2="60" y2="34" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <line x1="104" y1="68" x2="60" y2="34" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M22,40 Q38,42 46,56" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M98,40 Q82,42 74,56" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    boat_4: `
+      <!-- Pentagon house shape with cream folded flaps; fold bottom brim up -->
+      <polygon points="22,64 60,24 98,64 98,84 22,84" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="22,64 60,24 60,64" fill="url(#g-cream)" stroke="#243038" stroke-width="1.2"/>
+      <polygon points="98,64 60,24 60,64" fill="url(#g-cream)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="22" y1="64" x2="98" y2="64" stroke="#006A6F" stroke-width="1.6" stroke-dasharray="5 3.5"/>
+      <path d="M60,81 Q73,72 60,66" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
 
-/* finished models: coloured facets in the logo's teal tints */
-const T1="#B4EDE5",T2="#8BD6CB",T3="#6CB8AC",TD="#006A6F";
-const F={
-  boat:[[[[8,58],[92,58],[74,84],[26,84]],T3],[[[50,14],[50,58],[82,58]],T1],[[[50,14],[50,58],[20,58]],T2]],
-  cup:[[[[18,22],[82,22],[70,86],[30,86]],T2],[[[18,22],[82,22],[50,40]],T1],[[[82,22],[70,86],[50,40]],T3]],
-  fox:[[[[14,18],[38,38],[62,38],[86,18],[80,62],[50,90],[20,62]],T1],[[[14,18],[38,38],[22,50]],T3],[[[86,18],[62,38],[78,50]],T3],[[[42,72],[58,72],[50,90]],TD]],
-  frog:[[[[50,30],[70,52],[50,74],[30,52]],T2],[[[38,20],[62,20],[50,34]],T1],[[[34,46],[12,38],[26,62]],T3],[[[66,46],[88,38],[74,62]],T3],[[[40,66],[20,90],[50,78]],T3],[[[60,66],[80,90],[50,78]],T3]],
-  tulip:[[[[26,22],[50,66],[18,58]],T2],[[[74,22],[50,66],[82,58]],T2],[[[50,12],[66,58],[34,58]],T1],[[[46,64],[54,64],[54,92],[46,92]],T3]],
-  lotus:[[[[50,14],[63,72],[37,72]],T1],[[[18,32],[48,78],[14,68]],T2],[[[82,32],[52,78],[86,68]],T2],[[[6,56],[40,82],[8,78]],T3],[[[94,56],[60,82],[92,78]],T3]],
-  crane:[[[[30,50],[55,38],[78,56],[55,72]],T2],[[[30,50],[14,24],[22,22],[36,46]],T1],[[[14,24],[5,31],[20,29]],TD],[[[78,56],[94,72],[68,62]],T3],[[[55,38],[40,6],[72,44]],T1],[[[55,38],[90,12],[70,52]],T3]],
-  swan:[[[[18,62],[82,70],[62,86],[30,84]],T1],[[[24,64],[30,26],[42,24],[36,64]],T2],[[[30,26],[12,30],[28,38]],T3],[[[42,62],[72,52],[68,74]],T2]],
-  butterfly:[[[[50,50],[8,14],[20,58]],T2],[[[50,50],[92,14],[80,58]],T2],[[[50,50],[18,64],[36,88]],T1],[[[50,50],[82,64],[64,88]],T1],[[[48,30],[52,30],[52,80],[48,80]],TD]]
-};
+    /* --- BASICS 2: SIMPLE CUP --- */
+    cup_1: `
+      <!-- Square (cream back up) folded diagonally bottom-to-top -->
+      <polygon points="24,20 96,20 96,92 24,92" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="24" y1="92" x2="96" y2="20" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M84,80 Q68,66 44,42" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
+    cup_2: `
+      <!-- Triangle (mint front showing), fold right corner across to left edge -->
+      <polygon points="18,86 102,86 60,26" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="39" y1="56" x2="86" y2="86" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M94,82 Q74,62 45,58" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
+    cup_3: `
+      <!-- Right flap folded across; now fold left corner across to right edge -->
+      <polygon points="18,86 86,86 60,26" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="86,86 39,56 76,56" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="34" y1="86" x2="81" y2="56" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M24,82 Q44,62 75,58" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
+    cup_4: `
+      <!-- Cup silhouette with two top triangle points; fold front & back cuffs down -->
+      <polygon points="34,88 86,88 96,46 60,22 24,46" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="34,88 86,88 96,46 24,46" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="24" y1="46" x2="96" y2="46" stroke="#006A6F" stroke-width="1.6" stroke-dasharray="5 3.5"/>
+      <path d="M60,26 Q73,37 60,44" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
 
-const pts=p=>p.map(q=>q.join(",")).join(" ");
+    /* --- BASICS 3: FOX FACE --- */
+    fox_1: `
+      <!-- Square folded diagonally top-to-bottom into upside-down triangle -->
+      <polygon points="24,18 96,18 96,90 24,90" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="24" y1="18" x2="96" y2="90" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M84,30 Q68,46 44,70" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
+    fox_2: `
+      <!-- Upside-down triangle; fold left corner down for left ear -->
+      <polygon points="18,26 102,26 60,92" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="42" y1="26" x2="34" y2="52" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M22,30 Q22,48 34,58" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
+    fox_3: `
+      <!-- Left ear folded; fold right corner down for right ear -->
+      <polygon points="42,26 102,26 60,92 34,52" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="42,26 24,48 34,52" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="78" y1="26" x2="86" y2="52" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M98,30 Q98,48 86,58" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
+    fox_4: `
+      <!-- Both ears folded; fold bottom chin tip up to form nose -->
+      <polygon points="24,22 44,38 76,38 96,22 88,60 60,94 32,60" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="24,22 44,38 28,50" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.2"/>
+      <polygon points="96,22 76,38 92,50" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="49" y1="78" x2="71" y2="78" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M60,92 Q71,84 60,79" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
 
-function foldLine(p,f){
-  const b=bbox(p),cx=(b.x0+b.x1)/2,cy=(b.y0+b.y1)/2;
-  if(f==="h")return{l:[[b.x0,cy],[b.x1,cy]],from:[cx,b.y0]};
-  if(f==="v")return{l:[[cx,b.y0],[cx,b.y1]],from:[b.x1,cy]};
-  if(f==="d1")return{l:[[b.x0,b.y0],[b.x1,b.y1]],from:[b.x1,b.y0]};
-  if(f==="d2")return{l:[[b.x1,b.y0],[b.x0,b.y1]],from:[b.x0,b.y0]};
-  const i=+f.slice(1),n=p.length,v=p[i%n],a=p[(i+n-1)%n],c=p[(i+1)%n];
-  return{l:[lerp(v,a,.4),lerp(v,c,.4)],from:v};
-}
-function arrow(fl){
-  const [A,B]=fl.l,m=[(A[0]+B[0])/2,(A[1]+B[1])/2];
-  let dx=B[0]-A[0],dy=B[1]-A[1];const len=Math.hypot(dx,dy)||1;dx/=len;dy/=len;
-  let nx=-dy,ny=dx;
-  if(nx*(fl.from[0]-m[0])+ny*(fl.from[1]-m[1])<0){nx=-nx;ny=-ny}
-  const s=[clamp(m[0]+nx*22),clamp(m[1]+ny*22)];
-  const e=[clamp(m[0]-nx*22),clamp(m[1]-ny*22)];
-  const c=[m[0]+nx*8+dx*26,m[1]+ny*8+dy*26];
-  return `M${s[0].toFixed(1)},${s[1].toFixed(1)} Q${c[0].toFixed(1)},${c[1].toFixed(1)} ${e[0].toFixed(1)},${e[1].toFixed(1)}`;
-}
-function stepSVG(shape,fold,label){
-  const p=P[shape],fl=foldLine(p,fold),[A,B]=fl.l;
-  return `<svg viewBox="0 0 100 100" role="img" aria-label="${label.replace(/"/g,"&quot;")}">
-    <polygon points="${pts(p)}" fill="#fff" stroke="#3D3D3D" stroke-width="1.3" stroke-linejoin="round"/>
-    <line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="#3D3D3D" stroke-width="1.1" stroke-dasharray="4 3"/>
-    <path d="${arrow(fl)}" fill="none" stroke="#3D3D3D" stroke-width="1.1" marker-end="url(#ah)"/>
-  </svg>`;
-}
-function finalSVG(name,label){
-  return `<svg viewBox="0 0 100 100" role="img" aria-label="${label.replace(/"/g,"&quot;")}">`+
-    F[name].map(([p,c])=>`<polygon points="${pts(p)}" fill="${c}" stroke="#3D3D3D" stroke-width="1" stroke-linejoin="round"/>`).join("")+`</svg>`;
-}
+    /* --- INTERMEDIATE 1: JUMPING FROG --- */
+    frog_1: `
+      <!-- Square pre-crease horizontal & vertical -->
+      <polygon points="24,20 96,20 96,92 24,92" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="24" y1="56" x2="96" y2="56" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <line x1="60" y1="20" x2="60" y2="92" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M60,25 Q72,40 60,52" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M90,56 Q75,44 64,56" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    frog_2: `
+      <!-- Pre-crease both diagonals (mountain creases on reverse) -->
+      <polygon points="24,20 96,20 96,92 24,92" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="24" y1="56" x2="96" y2="56" stroke="#9AA3A9" stroke-width="1" stroke-dasharray="2 3"/>
+      <line x1="60" y1="20" x2="60" y2="92" stroke="#9AA3A9" stroke-width="1" stroke-dasharray="2 3"/>
+      <line x1="24" y1="20" x2="96" y2="92" stroke="#D18C27" stroke-width="1.5" stroke-dasharray="7 3 2 3"/>
+      <line x1="96" y1="20" x2="24" y2="92" stroke="#D18C27" stroke-width="1.5" stroke-dasharray="7 3 2 3"/>
+      <path d="M86,28 Q72,42 64,50" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    frog_3: `
+      <!-- Collapse sides inward into Waterbomb / Triangle Base -->
+      <polygon points="24,22 96,22 82,56 96,90 24,90 38,56" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="24" y1="22" x2="60" y2="56" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="96" y1="22" x2="60" y2="56" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M26,56 L45,56" fill="none" stroke="#006A6F" stroke-width="1.8" marker-end="url(#arr-fold)"/>
+      <path d="M94,56 L75,56" fill="none" stroke="#006A6F" stroke-width="1.8" marker-end="url(#arr-fold)"/>
+    `,
+    frog_4: `
+      <!-- Triangle base achieved; fold bottom corners up to apex -->
+      <polygon points="18,86 102,86 60,24" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="60" y1="24" x2="60" y2="86" stroke="#4A9D92" stroke-width="1" stroke-dasharray="2 3"/>
+      <line x1="39" y1="55" x2="60" y2="86" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <line x1="81" y1="55" x2="60" y2="86" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M24,82 Q30,54 54,32" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M96,82 Q90,54 66,32" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    frog_5: `
+      <!-- Front flaps folded up; fold outer flaps outward for front legs -->
+      <polygon points="22,86 98,86 60,24" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="60,24 60,86 39,55" fill="url(#g-mint)" stroke="#243038" stroke-width="1.2"/>
+      <polygon points="60,24 60,86 81,55" fill="url(#g-mint)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="46" y1="46" x2="60" y2="66" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="74" y1="46" x2="60" y2="66" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M55,54 Q40,42 28,44" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M65,54 Q80,42 92,44" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    frog_6: `
+      <!-- Pleat-fold the lower body accordion style to make springy back legs -->
+      <polygon points="60,22 82,48 60,88 38,48" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="44,44 22,36 30,50" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.2"/>
+      <polygon points="76,44 98,36 90,50" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="42" y1="64" x2="78" y2="64" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <line x1="46" y1="74" x2="74" y2="74" stroke="#D18C27" stroke-width="1.5" stroke-dasharray="6 3 2 3"/>
+      <path d="M60,86 Q72,76 60,66" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
 
-/* ---------- lessons (made-up, AI-generated illustrations) ---------- */
-const LV={
-  basic:{name:"Basics",badge:"b-basic",price:0,blurb:"Simple folds and few steps. A friendly place to begin, and always free."},
-  mid:{name:"Intermediate",badge:"b-mid",price:1.99,blurb:"More steps and a few new techniques once the basics feel easy."},
-  adv:{name:"Advanced",badge:"b-adv",price:2.99,blurb:"Detailed models with many steps, for patient folders."}
-};
-const L={
-  basic:[
-   {id:"boat",title:"Paper Boat",mins:5,fin:"boat",steps:[
-     ["rectw","h","Fold the paper in half, top to bottom."],
-     ["rectw","v","Fold in half left to right, then unfold to leave a centre crease."],
-     ["rectw","c0","Fold both top corners in to the centre crease."],
-     ["house","h","Fold the bottom flap up on each side to close the hull."]],
-     end:"Open the base gently and shape the hull. Your boat is ready."},
-   {id:"cup",title:"Simple Cup",mins:6,fin:"cup",steps:[
-     ["square","d1","Fold the square in half diagonally to make a triangle."],
-     ["tri","c0","Fold the left corner across to the opposite edge."],
-     ["tri","c1","Fold the right corner across to the other edge."],
-     ["trism","h","Fold the top flap down at the front and the back."]],
-     end:"Open the pocket. Your cup is ready."},
-   {id:"fox",title:"Fox Face",mins:5,fin:"fox",steps:[
-     ["square","d1","Fold in half diagonally to make a triangle."],
-     ["tri","c0","Fold the left corner down to make an ear."],
-     ["tri","c1","Fold the right corner down to make the other ear."],
-     ["kite","c2","Fold the bottom point up to make the nose."]],
-     end:"Add eyes with a pen. Your fox is ready."}
-  ],
-  mid:[
-   {id:"frog",title:"Jumping Frog",mins:12,fin:"frog",steps:[
-     ["square","h","Fold in half, then unfold."],
-     ["square","v","Fold in half the other way, then unfold."],
-     ["square","d1","Fold along both diagonals and unfold to leave a star of creases."],
-     ["diamond","c0","Push the sides in to form a triangle base."],
-     ["tri","c1","Fold the bottom corners up to the top edge."],
-     ["trism","c0","Fold the front flaps out to make the front legs."]],
-     end:"Fold the back legs down. Press the back to make it jump."},
-   {id:"tulip",title:"Tulip",mins:10,fin:"tulip",steps:[
-     ["square","d1","Fold in half diagonally, then unfold."],
-     ["square","d2","Fold the other diagonal, then unfold."],
-     ["diamond","c0","Fold the left corner in to the centre."],
-     ["diamond","c1","Fold the right corner in to the centre."],
-     ["kite","c2","Fold the bottom point up behind."],
-     ["kite","h","Fold the top petals outward."]],
-     end:"Add a green stem, folded from a thin strip."},
-   {id:"lotus",title:"Lotus Flower",mins:14,fin:"lotus",steps:[
-     ["square","d1","Fold both diagonals and unfold."],
-     ["square","c0","Fold all four corners to the centre."],
-     ["diamond","c1","Fold the new corners to the centre again."],
-     ["diamond","c2","Repeat once more."],
-     ["diamond","h","Flip the paper over."],
-     ["diamond","c3","Pull out the back petals one by one."]],
-     end:"Shape each petal. Your lotus is ready."}
-  ],
-  adv:[
-   {id:"crane",title:"Classic Crane",mins:25,fin:"crane",steps:[
-     ["square","d1","Fold both diagonals and unfold."],
-     ["square","h","Fold both halves and unfold, then collapse into a small square."],
-     ["diamond","c0","Fold the left and right edges in to the centre line."],
-     ["kite","c1","Fold the top triangle down and unfold."],
-     ["kite","c2","Open the top flap and press it flat."],
-     ["diamond","v","Turn over and repeat the steps on the back."],
-     ["kite","c3","Fold the narrow edges in to the centre line."],
-     ["kite","h","Fold the two long points up to make the neck and tail."]],
-     end:"Shape the head and open the wings. Your crane is ready."},
-   {id:"swan",title:"Elegant Swan",mins:20,fin:"swan",steps:[
-     ["square","d1","Fold in half diagonally, then unfold."],
-     ["kite","c0","Fold both sides in to the centre crease."],
-     ["kite","c3","Fold the lower edges in again."],
-     ["kite","v","Fold the model in half along the centre."],
-     ["trism","c1","Pull the neck up and crease it flat."],
-     ["trism","c0","Make an inside reverse fold for the head."],
-     ["tri","h","Fold the tail point upward."]],
-     end:"Curve the neck gently. Your swan is ready."},
-   {id:"butterfly",title:"Butterfly",mins:22,fin:"butterfly",steps:[
-     ["square","d1","Fold both diagonals and unfold."],
-     ["square","h","Fold in half and unfold, then collapse to a triangle."],
-     ["tri","c0","Fold the front corners up to the top point."],
-     ["kite","c1","Fold the lower edges to the centre line."],
-     ["kite","c2","Fold the bottom point up to form the lower wings."],
-     ["diamond","v","Fold the whole model in half, then open it."],
-     ["diamond","h","Crease the wings so they stand slightly open."]],
-     end:"Pinch the middle to form the body. Your butterfly is ready."}
-  ]
-};
+    /* --- INTERMEDIATE 2: TULIP --- */
+    tulip_1: `
+      <!-- Square diagonal pre-crease -->
+      <polygon points="24,20 96,20 96,92 24,92" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="24" y1="20" x2="96" y2="92" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <line x1="96" y1="20" x2="24" y2="92" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M86,28 Q70,44 63,52" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    tulip_2: `
+      <!-- Folded into triangle, fold left & right corners up at an angle -->
+      <polygon points="18,84 102,84 60,26" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="60" y1="26" x2="60" y2="84" stroke="#4A9D92" stroke-width="1" stroke-dasharray="2 3"/>
+      <line x1="60" y1="84" x2="36" y2="56" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <line x1="60" y1="84" x2="84" y2="56" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M24,80 Q24,52 40,34" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M96,80 Q96,52 80,34" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    tulip_3: `
+      <!-- Tulip petals raised; fold bottom point behind -->
+      <polygon points="60,24 84,64 60,88 36,64" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="34,30 60,82 28,64" fill="url(#g-mint)" stroke="#243038" stroke-width="1.2"/>
+      <polygon points="86,30 60,82 92,64" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="46" y1="76" x2="74" y2="76" stroke="#D18C27" stroke-width="1.5" stroke-dasharray="6 3 2 3"/>
+      <path d="M60,87 Q71,82 60,77" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    tulip_4: `
+      <!-- Fold left and right side tips behind to round the bloom -->
+      <polygon points="60,22 82,62 72,78 48,78 38,62" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="34,28 60,78 28,62" fill="url(#g-mint)" stroke="#243038" stroke-width="1.2"/>
+      <polygon points="86,28 60,78 92,62" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="34" y1="48" x2="34" y2="66" stroke="#D18C27" stroke-width="1.4" stroke-dasharray="5 3 2 3"/>
+      <line x1="86" y1="48" x2="86" y2="66" stroke="#D18C27" stroke-width="1.4" stroke-dasharray="5 3 2 3"/>
+      <path d="M29,60 Q35,54 39,60" fill="none" stroke="#006A6F" stroke-width="1.4" marker-end="url(#arr-fold)"/>
+      <path d="M91,60 Q85,54 81,60" fill="none" stroke="#006A6F" stroke-width="1.4" marker-end="url(#arr-fold)"/>
+    `,
+    tulip_5: `
+      <!-- Fold a second square diagonally for the stem & leaf -->
+      <polygon points="26,20 94,20 94,88 26,88" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="26" y1="88" x2="94" y2="20" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <line x1="44" y1="88" x2="94" y2="38" stroke="#006A6F" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <line x1="26" y1="70" x2="76" y2="20" stroke="#006A6F" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <path d="M84,78 Q68,66 56,54" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    tulip_6: `
+      <!-- Fold stem base upward to form the leaf, then join bloom -->
+      <polygon points="55,18 61,18 61,90 55,90" fill="url(#g-teal-deep)" stroke="#243038" stroke-width="1.2"/>
+      <polygon points="58,88 86,62 72,88" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="61" y1="78" x2="76" y2="85" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M62,88 Q74,80 82,66" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
 
-/* ---------- unlock state (simulated) ---------- */
-const KEY="orifoldmi_demo_unlocks_v1";
-let unlocked={basic:true,mid:false,adv:false};
-try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&typeof s==="object"){unlocked.mid=!!s.mid;unlocked.adv=!!s.adv}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify({mid:unlocked.mid,adv:unlocked.adv}))}catch(e){}}
-const sgd=n=>"SGD "+n.toFixed(2);
-const $=s=>document.querySelector(s);
-const lock='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0110 0v2h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1h1zm2 0h6V8a3 3 0 00-6 0v2z" fill="#3D3D3D"/></svg>';
+    /* --- INTERMEDIATE 3: LOTUS FLOWER --- */
+    lotus_1: `
+      <!-- Square (cream side up), fold all 4 corners to the center -->
+      <polygon points="24,20 96,20 96,92 24,92" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="24" y1="56" x2="60" y2="20" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="60" y1="20" x2="96" y2="56" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="96" y1="56" x2="60" y2="92" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="60" y1="92" x2="24" y2="56" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M28,24 L52,48" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M92,24 L68,48" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M92,88 L68,64" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M28,88 L52,64" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    lotus_2: `
+      <!-- Blintz base 1 (mint triangles meeting at center); fold 4 new corners in -->
+      <polygon points="26,22 94,22 94,90 26,90" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="26" y1="22" x2="94" y2="90" stroke="#243038" stroke-width="1"/>
+      <line x1="94" y1="22" x2="26" y2="90" stroke="#243038" stroke-width="1"/>
+      <line x1="26" y1="56" x2="60" y2="22" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="60" y1="22" x2="94" y2="56" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="94" y1="56" x2="60" y2="90" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="60" y1="90" x2="26" y2="56" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M30,26 L52,48" fill="none" stroke="#006A6F" stroke-width="1.4" marker-end="url(#arr-fold)"/>
+      <path d="M90,26 L68,48" fill="none" stroke="#006A6F" stroke-width="1.4" marker-end="url(#arr-fold)"/>
+    `,
+    lotus_3: `
+      <!-- Blintz base 2; fold corners to center a third time -->
+      <polygon points="32,28 88,28 88,84 32,84" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="32" y1="28" x2="88" y2="84" stroke="#243038" stroke-width="1"/>
+      <line x1="88" y1="28" x2="32" y2="84" stroke="#243038" stroke-width="1"/>
+      <rect x="44" y="40" width="32" height="32" fill="none" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M35,31 L52,48" fill="none" stroke="#006A6F" stroke-width="1.4" marker-end="url(#arr-fold)"/>
+      <path d="M85,81 L68,64" fill="none" stroke="#006A6F" stroke-width="1.4" marker-end="url(#arr-fold)"/>
+    `,
+    lotus_4: `
+      <!-- Flip the compact square over to the smooth back side -->
+      <polygon points="36,32 84,32 84,80 36,80" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="36" y1="32" x2="84" y2="80" stroke="#243038" stroke-width="1"/>
+      <line x1="84" y1="32" x2="36" y2="80" stroke="#243038" stroke-width="1"/>
+      <path d="M26,56 C26,20 94,20 94,56" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
+    lotus_5: `
+      <!-- On the reverse side, fold the 4 corners partway in -->
+      <polygon points="36,32 84,32 84,80 36,80" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="36" y1="48" x2="52" y2="32" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="68" y1="32" x2="84" y2="48" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="84" y1="64" x2="68" y2="80" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="52" y1="80" x2="36" y2="64" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M38,34 L50,46" fill="none" stroke="#006A6F" stroke-width="1.4" marker-end="url(#arr-fold)"/>
+      <path d="M82,34 L70,46" fill="none" stroke="#006A6F" stroke-width="1.4" marker-end="url(#arr-fold)"/>
+    `,
+    lotus_6: `
+      <!-- Pull the back petal layers forward one by one around the flower -->
+      <polygon points="60,22 86,36 94,64 76,88 44,88 26,64 34,36" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="44,40 76,40 76,72 44,72" fill="url(#g-cream)" stroke="#243038" stroke-width="1.2"/>
+      <path d="M44,40 Q32,28 24,34" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M76,40 Q88,28 96,34" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M76,72 Q88,84 96,78" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M44,72 Q32,84 24,78" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
 
-/* ---------- render ---------- */
-function renderLevels(){
-  $("#levelCards").innerHTML=Object.keys(LV).map(k=>{
-    const v=LV[k],open=unlocked[k];
-    let action;
-    if(k==="basic")action=`<a class="btn btn-primary btn-sm" href="#lesson-basic">Start folding</a>`;
-    else if(open)action=`<span class="status">&#10003; Unlocked</span> <a class="btn btn-ghost btn-sm" href="#lesson-${k}" style="margin-left:8px">Open lessons</a>`;
-    else action=`<button class="btn btn-unlock btn-sm" type="button" data-unlock="${k}">${lock} Unlock for ${sgd(v.price)}</button>`;
-    return `<article class="level"><span class="badge ${v.badge}">${v.name}</span>
-      <p class="price">${v.price?sgd(v.price):"Free"} <small>${v.price?"one-time, demo":"always"}</small></p>
-      <p>${v.blurb}</p><div>${action}</div></article>`;
-  }).join("");
-}
-function renderLessons(){
-  const keys=Object.keys(LV);
-  $("#lessonList").innerHTML=keys.map((k,i)=>{
-    const v=LV[k],open=unlocked[k];
-    const act=k==="basic"?`<span class="status">Free for everyone</span>`:(open?`<span class="status">&#10003; Unlocked</span>`:`<button class="btn btn-unlock btn-sm" type="button" data-unlock="${k}">${lock} Unlock for ${sgd(v.price)}</button>`);
-    return `<div class="band band-${k}" id="lesson-${k}"><div class="wrap">
-      <div class="band-head"><div><span class="lvno">Level ${i+1} of ${keys.length}</span>
-        <h3>${k==="basic"?"Basics":v.name+" lessons"}</h3><p class="bd">${v.blurb}</p></div>
-        <div class="band-act">${act}</div></div>
-      <div class="cards">`+L[k].map(l=>`
-        <button class="card ${open?"":"locked"}" type="button" data-lesson="${k}:${l.id}" aria-label="${l.title}${open?"":" (locked)"}">
-          ${open?"":`<span class="lock">${lock} Locked</span>`}
-          <div class="thumb">${finalSVG(l.fin,"Finished "+l.title)}</div>
-          <h4>${l.title}</h4><div class="meta">${l.steps.length+1} steps &middot; about ${l.mins} min</div>
-        </button>`).join("")+`</div></div></div>`;
-  }).join("");
-}
-function renderAll(){renderLevels();renderLessons()}
+    /* --- ADVANCED 1: CLASSIC CRANE --- */
+    crane_1: `
+      <!-- Square base: crease diagonals and orthogonals, collapse to Preliminary Base -->
+      <polygon points="24,20 96,20 96,92 24,92" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="24" y1="20" x2="96" y2="92" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="96" y1="20" x2="24" y2="92" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="60" y1="20" x2="60" y2="92" stroke="#D18C27" stroke-width="1.4" stroke-dasharray="6 3 2 3"/>
+      <line x1="24" y1="56" x2="96" y2="56" stroke="#D18C27" stroke-width="1.4" stroke-dasharray="6 3 2 3"/>
+      <path d="M88,28 Q72,44 65,51" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    crane_2: `
+      <!-- Preliminary Diamond Base; fold left & right lower edges to center line -->
+      <polygon points="60,18 92,54 60,92 28,54" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="60" y1="18" x2="60" y2="92" stroke="#4A9D92" stroke-width="1" stroke-dasharray="2 3"/>
+      <line x1="44" y1="36" x2="60" y2="92" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <line x1="76" y1="36" x2="60" y2="92" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M32,56 Q44,64 56,68" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M88,56 Q76,64 64,68" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    crane_3: `
+      <!-- Kite shape; fold top triangle down across horizontal line, then unfold -->
+      <polygon points="60,18 76,36 60,92 44,36" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="44,36 60,54 60,92" fill="url(#g-mint)" stroke="#243038" stroke-width="1.2"/>
+      <polygon points="76,36 60,54 60,92" fill="url(#g-mint)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="44" y1="36" x2="76" y2="36" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <path d="M60,21 Q69,29 60,34" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    crane_4: `
+      <!-- Petal fold: lift bottom point upward while collapsing sides to center -->
+      <polygon points="60,18 76,36 60,92 44,36" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="44" y1="36" x2="60" y2="18" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="76" y1="36" x2="60" y2="18" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M60,88 L60,30" fill="none" stroke="#006A6F" stroke-width="1.7" marker-end="url(#arr-fold)"/>
+    `,
+    crane_5: `
+      <!-- Bird Base (elongated diamond); turn over & repeat petal fold on back -->
+      <polygon points="60,14 74,52 60,96 46,52" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="60,14 67,52 60,96 53,52" fill="url(#g-cream)" stroke="#243038" stroke-width="1.1"/>
+      <path d="M30,54 C30,22 90,22 90,54" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    crane_6: `
+      <!-- Narrow the lower legs by folding outer edges in to center line -->
+      <polygon points="60,14 74,52 60,96 46,52" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="60" y1="14" x2="60" y2="96" stroke="#243038" stroke-width="1"/>
+      <line x1="49" y1="52" x2="60" y2="96" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="71" y1="52" x2="60" y2="96" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M47,62 L57,68" fill="none" stroke="#006A6F" stroke-width="1.4" marker-end="url(#arr-fold)"/>
+      <path d="M73,62 L63,68" fill="none" stroke="#006A6F" stroke-width="1.4" marker-end="url(#arr-fold)"/>
+    `,
+    crane_7: `
+      <!-- Inside-reverse fold both slender legs upward for neck and tail -->
+      <polygon points="60,16 70,54 60,94 50,54" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="52" y1="62" x2="60" y2="70" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="68" y1="62" x2="60" y2="70" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M55,90 Q34,72 30,36" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M65,90 Q86,72 90,36" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    crane_8: `
+      <!-- Reverse-fold tip for the head and gently pull wings apart -->
+      <polygon points="48,54 60,22 72,54 60,72" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="48,54 28,28 35,26 53,50" fill="url(#g-mint)" stroke="#243038" stroke-width="1.2"/>
+      <polygon points="72,54 92,28 85,26 67,50" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="28" y1="28" x2="35" y2="33" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="3 2"/>
+      <path d="M31,25 Q22,30 20,38" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
 
-const ORDER=[];Object.keys(LV).forEach(k=>L[k].forEach(l=>ORDER.push({k,id:l.id,title:l.title})));
-let pendingOpen=null;
+    /* --- ADVANCED 2: ELEGANT SWAN --- */
+    swan_1: `
+      <!-- Square (cream side up) with diagonal valley crease -->
+      <polygon points="24,20 96,20 96,92 24,92" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="24" y1="92" x2="96" y2="20" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M84,80 Q68,66 44,42" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    swan_2: `
+      <!-- Kite fold: fold two adjacent edges into the center diagonal -->
+      <polygon points="60,16 96,52 60,94 24,52" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="60" y1="16" x2="60" y2="94" stroke="#9AA3A9" stroke-width="1" stroke-dasharray="2 3"/>
+      <line x1="60" y1="16" x2="36" y2="66" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <line x1="60" y1="16" x2="84" y2="66" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M28,52 Q42,58 55,62" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M92,52 Q78,58 65,62" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    swan_3: `
+      <!-- Narrow the neck: fold upper kite edges in to center line again -->
+      <polygon points="60,16 84,66 60,94 36,66" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="60" y1="16" x2="60" y2="94" stroke="#243038" stroke-width="1"/>
+      <line x1="60" y1="16" x2="46" y2="74" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="60" y1="16" x2="74" y2="74" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M40,56 L55,62" fill="none" stroke="#006A6F" stroke-width="1.4" marker-end="url(#arr-fold)"/>
+      <path d="M80,56 L65,62" fill="none" stroke="#006A6F" stroke-width="1.4" marker-end="url(#arr-fold)"/>
+    `,
+    swan_4: `
+      <!-- Fold tip down to base, then mountain-fold the whole model in half -->
+      <polygon points="60,16 74,74 60,94 46,74" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="48" y1="64" x2="72" y2="64" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="60" y1="16" x2="60" y2="94" stroke="#D18C27" stroke-width="1.5" stroke-dasharray="6 3 2 3"/>
+      <path d="M60,20 Q72,44 60,60" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    swan_5: `
+      <!-- Side profile: pull the long neck point upward and pinch crease -->
+      <polygon points="28,74 88,74 74,88 38,88" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="28,74 36,42 46,42 40,74" fill="url(#g-cream)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="31" y1="66" x2="42" y2="72" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M38,40 L34,22" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
+    swan_6: `
+      <!-- Inside-reverse fold the head & beak forward -->
+      <polygon points="26,72 88,74 72,88 36,88" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="28,72 32,26 44,24 40,72" fill="url(#g-cream)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="32" y1="28" x2="43" y2="33" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M36,24 Q24,26 18,34" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
+    swan_7: `
+      <!-- Turn up the tail tip slightly to finish the silhouette -->
+      <polygon points="26,72 88,74 72,88 36,88" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="28,72 32,26 44,24 40,72" fill="url(#g-cream)" stroke="#243038" stroke-width="1.2"/>
+      <polygon points="32,26 18,32 30,38 44,24" fill="url(#g-teal-deep)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="76" y1="74" x2="82" y2="82" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <path d="M88,72 Q94,62 98,54" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
 
-function showList(show){$("#lessonList").style.display=show?"":"none";$("#lessonsHead").style.display=show?"":"none"}
-function closeViewer(k,id){
-  const v=$("#viewer");v.classList.remove("open");v.innerHTML="";showList(true);
-  const c=k&&document.querySelector('[data-lesson="'+k+":"+id+'"]');
-  if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.focus({preventScroll:true})}
-  else $("#lessons").scrollIntoView({behavior:"smooth"});
-}
-function goTo(k,id){
-  if(unlocked[k]){openLesson(k,id)}
-  else{pendingOpen={k,id};askUnlock(k)}
-}
-function navBtns(idx,withBack){
-  const prev=ORDER[idx-1],next=ORDER[idx+1];
-  const cur=ORDER[idx];
-  const pb=prev?`<button class="btn btn-ghost btn-sm" type="button" data-go="${prev.k}:${prev.id}">&larr; ${prev.title}</button>`:"<span></span>";
-  const nlock=next&&!unlocked[next.k];
-  const nb=next?`<button class="btn ${nlock?"btn-unlock":"btn-primary"} btn-sm" type="button" data-go="${next.k}:${next.id}">${nlock?lock+" ":""}Next: ${next.title}${nlock?" ("+LV[next.k].name+")":""} &rarr;</button>`:"<span></span>";
-  const bb=`<button class="btn btn-ghost btn-sm mid" type="button" data-back="${cur.k}:${cur.id}">Back to lessons</button>`;
-  return `<div class="lnav">${pb}${bb}${nb}</div>`;
-}
-function openLesson(k,id){
-  const l=L[k].find(x=>x.id===id);if(!l)return;
-  const idx=ORDER.findIndex(o=>o.k===k&&o.id===id);
-  const all=l.steps.map((s,i)=>`<div class="step"><span class="n">${i+1}</span>${stepSVG(s[0],s[1],"Step "+(i+1)+": "+s[2])}<p>${s[2]}</p></div>`);
-  all.push(`<div class="step"><span class="n">${l.steps.length+1}</span>${finalSVG(l.fin,"Finished "+l.title)}<p>${l.end}</p></div>`);
-  const v=$("#viewer");
-  v.innerHTML=`<nav class="crumb" aria-label="Breadcrumb"><button class="lk" type="button" data-back="${k}:${id}">Lessons</button><span aria-hidden="true">&rsaquo;</span><span>${LV[k].name}</span><span aria-hidden="true">&rsaquo;</span><strong>${l.title}</strong></nav>
-    <div class="v-head"><div><span class="badge ${LV[k].badge}">${LV[k].name}</span><h3 style="margin:0">${l.title}</h3>
-    <div class="meta">${l.steps.length+1} steps &middot; about ${l.mins} min &middot; any square sheet</div></div></div>
-    <div class="steps">${all.join("")}</div>
-    <p class="note">Dashed lines show where to fold and arrows show the direction. These diagrams are AI-generated illustrations for this demo and have not been fold-tested.</p>
-    ${navBtns(idx)}`;
-  showList(false);v.classList.add("open");
-  $("#lessons").scrollIntoView({behavior:"smooth"});
-  v.focus({preventScroll:true});
-}
+    /* --- ADVANCED 3: BUTTERFLY --- */
+    butterfly_1: `
+      <!-- Square: crease diagonals and halves, collapse into Waterbomb Triangle -->
+      <polygon points="24,20 96,20 96,92 24,92" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="24" y1="56" x2="96" y2="56" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="60" y1="20" x2="60" y2="92" stroke="#006A6F" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="24" y1="20" x2="96" y2="92" stroke="#D18C27" stroke-width="1.4" stroke-dasharray="6 3 2 3"/>
+      <line x1="96" y1="20" x2="24" y2="92" stroke="#D18C27" stroke-width="1.4" stroke-dasharray="6 3 2 3"/>
+      <path d="M60,24 Q72,40 60,52" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    butterfly_2: `
+      <!-- Waterbomb triangle base; fold front left & right corners up to top peak -->
+      <polygon points="18,84 102,84 60,26" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="60" y1="26" x2="60" y2="84" stroke="#4A9D92" stroke-width="1" stroke-dasharray="2 3"/>
+      <line x1="39" y1="55" x2="60" y2="84" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <line x1="81" y1="55" x2="60" y2="84" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M24,80 Q32,52 54,32" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M96,80 Q88,52 66,32" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    butterfly_3: `
+      <!-- Flip over so smooth back triangle faces up -->
+      <polygon points="20,84 100,84 60,26" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="60" y1="26" x2="60" y2="84" stroke="#B8B0A0" stroke-width="1" stroke-dasharray="2 3"/>
+      <path d="M28,54 C28,22 92,22 92,54" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    butterfly_4: `
+      <!-- Fold top apex downward past the bottom edge so tip peeks below -->
+      <polygon points="20,82 100,82 60,24" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="38" y1="56" x2="82" y2="56" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3.5"/>
+      <path d="M60,28 Q74,56 60,88" fill="none" stroke="#006A6F" stroke-width="1.6" marker-end="url(#arr-fold)"/>
+    `,
+    butterfly_5: `
+      <!-- Wrap the small bottom tip over the front edge to lock the wings -->
+      <polygon points="20,82 100,82 82,56 38,56" fill="url(#g-cream)" stroke="#243038" stroke-width="1.3"/>
+      <polygon points="38,56 82,56 60,92" fill="url(#g-mint)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="51" y1="82" x2="69" y2="82" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <path d="M60,91 Q70,85 60,78" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    butterfly_6: `
+      <!-- Fold model in half vertically along center crease -->
+      <polygon points="18,30 60,54 102,30 88,82 60,74 32,82" fill="url(#g-mint)" stroke="#243038" stroke-width="1.3"/>
+      <line x1="60" y1="48" x2="60" y2="82" stroke="#006A6F" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <path d="M90,54 Q74,40 64,54" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `,
+    butterfly_7: `
+      <!-- Pinch center body ridge and open the wings to 3D angle -->
+      <polygon points="56,42 64,42 64,78 56,78" fill="url(#g-teal-deep)" stroke="#243038" stroke-width="1.2"/>
+      <polygon points="56,46 20,24 28,62 56,64" fill="url(#g-mint)" stroke="#243038" stroke-width="1.2"/>
+      <polygon points="64,46 100,24 92,62 64,64" fill="url(#g-teal-mid)" stroke="#243038" stroke-width="1.2"/>
+      <line x1="54" y1="44" x2="48" y2="76" stroke="#D18C27" stroke-width="1.4" stroke-dasharray="5 3 2 3"/>
+      <line x1="66" y1="44" x2="72" y2="76" stroke="#D18C27" stroke-width="1.4" stroke-dasharray="5 3 2 3"/>
+      <path d="M46,56 Q34,48 26,52" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+      <path d="M74,56 Q86,48 94,52" fill="none" stroke="#006A6F" stroke-width="1.5" marker-end="url(#arr-fold)"/>
+    `
+  };
 
-/* ---------- unlock dialog (confirm step = the approval point) ---------- */
-const dlg=$("#dlg");let pending=null;
-function askUnlock(k){
-  pending=k;const v=LV[k];
-  $("#dlgTitle").textContent="Unlock "+v.name+" (demo)";
-  $("#dlgAmt").textContent=sgd(v.price)+" one-time";
-  if(typeof dlg.showModal==="function")dlg.showModal();else if(confirm("Demo only: unlock "+v.name+" for "+sgd(v.price)+"? No real payment is taken."))finishUnlock();
-}
-function finishUnlock(){
-  if(!pending)return;unlocked[pending]=true;save();const n=LV[pending].name;pending=null;renderAll();toast(n+" unlocked (demo). Enjoy the lessons!");
-  if(pendingOpen){const p=pendingOpen;pendingOpen=null;openLesson(p.k,p.id)}
-}
-$("#dlgOk").addEventListener("click",()=>{dlg.close();finishUnlock()});
-$("#dlgCancel").addEventListener("click",()=>{pending=null;pendingOpen=null;dlg.close()});
-dlg.addEventListener("click",e=>{if(e.target===dlg){pending=null;pendingOpen=null;dlg.close()}});
+  function stepSVG(diagramKey, label) {
+    const safeLabel = label.replace(/"/g, "&quot;");
+    const inner = STEP_DIAGRAMS[diagramKey] || "";
+    return `<svg viewBox="0 0 120 110" role="img" aria-label="${safeLabel}">${inner}</svg>`;
+  }
 
-let tt;function toast(m){const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(tt);tt=setTimeout(()=>t.style.display="none",3200)}
+  function finalSVG(modelKey, label) {
+    const safeLabel = label.replace(/"/g, "&quot;");
+    const inner = FINISHED_ART[modelKey] || "";
+    return `<svg viewBox="0 0 120 110" role="img" aria-label="${safeLabel}">${inner}</svg>`;
+  }
 
-document.addEventListener("click",e=>{
-  const u=e.target.closest("[data-unlock]");if(u){pendingOpen=null;askUnlock(u.dataset.unlock);return}
-  const g=e.target.closest("[data-go]");if(g){const [k,id]=g.dataset.go.split(":");goTo(k,id);return}
-  const b=e.target.closest("[data-back]");if(b){const [k,id]=b.dataset.back.split(":");closeViewer(k,id);return}
-  const c=e.target.closest("[data-lesson]");
-  if(c){const [k,id]=c.dataset.lesson.split(":");goTo(k,id)}
-});
-$("#resetDemo").addEventListener("click",()=>{unlocked={basic:true,mid:false,adv:false};save();$("#viewer").classList.remove("open");$("#viewer").innerHTML="";showList(true);renderAll();toast("Demo unlocks reset.")});
+  /* --------------------------------------------------------------------------
+   * 3. LESSON DATA (3 Levels x 3 Models)
+   * -------------------------------------------------------------------------- */
+  const LV = {
+    basic: {
+      name: "Basics",
+      badge: "b-basic",
+      price: 0,
+      blurb: "Simple folds and few steps. A friendly place to begin, and always free."
+    },
+    mid: {
+      name: "Intermediate",
+      badge: "b-mid",
+      price: 1.99,
+      blurb: "More steps and classic origami bases once the basics feel easy."
+    },
+    adv: {
+      name: "Advanced",
+      badge: "b-adv",
+      price: 2.99,
+      blurb: "Detailed models with reverse folds and petal shaping, for patient folders."
+    }
+  };
 
-/* back to top */
-const tt2=$("#toTop");
-window.addEventListener("scroll",()=>{tt2.style.display=window.scrollY>500?"block":"none"},{passive:true});
-tt2.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+  const L = {
+    basic: [
+      {
+        id: "boat",
+        title: "Paper Boat",
+        mins: 5,
+        fin: "boat",
+        steps: [
+          ["boat_1", "Start with a rectangle (or fold a square in half). Valley-fold the top half down to meet the bottom edge."],
+          ["boat_2", "Fold in half from right to left, crease firmly, and unfold to leave a vertical center guide line."],
+          ["boat_3", "Fold both top corners diagonally down to meet neatly along the center crease."],
+          ["boat_4", "Fold the bottom rectangular brim upward on the front, flip over, and fold the back brim up too."]
+        ],
+        end: "Pull the center open gently, flatten the bottom into a diamond, and pull the two outer tips apart. Your boat is ready."
+      },
+      {
+        id: "cup",
+        title: "Simple Cup",
+        mins: 6,
+        fin: "cup",
+        steps: [
+          ["cup_1", "Start with the cream side facing up. Fold the bottom-right corner up to the top-left corner to make a triangle."],
+          ["cup_2", "Fold the right corner across so its tip meets the midpoint of the left sloped edge."],
+          ["cup_3", "Fold the left corner across in the same way so its tip meets the right sloped edge."],
+          ["cup_4", "Fold the front top triangle cuff downward, then fold the rear triangle flap down behind."]
+        ],
+        end: "Slide your fingers inside to open the pocket. Your paper cup is ready."
+      },
+      {
+        id: "fox",
+        title: "Fox Face",
+        mins: 5,
+        fin: "fox",
+        steps: [
+          ["fox_1", "Start with the cream side up. Fold the top-right corner down to the bottom-left corner to form an inverted triangle."],
+          ["fox_2", "Fold the left corner downward at an angle to create the left ear."],
+          ["fox_3", "Fold the right corner downward symmetrically to create the right ear."],
+          ["fox_4", "Fold the bottom tip upward to form the fox's nose."]
+        ],
+        end: "Draw two calm eyes with a fine pen. Your fox face is ready."
+      }
+    ],
+    mid: [
+      {
+        id: "frog",
+        title: "Jumping Frog",
+        mins: 12,
+        fin: "frog",
+        steps: [
+          ["frog_1", "Start with colored side up. Fold horizontally and vertically in half, unfolding after each crease."],
+          ["frog_2", "Flip to the cream side. Fold both diagonals and unfold to leave mountain creases."],
+          ["frog_3", "Push the left and right edges inward along the creases to collapse the paper into a triangle base."],
+          ["frog_4", "Fold the front left and right bottom corners up to meet the top point."],
+          ["frog_5", "Fold those two front flaps outward at an angle to form the frog's front legs."],
+          ["frog_6", "Narrow the body sides, then accordion-pleat the bottom section up and down for springy hind legs."]
+        ],
+        end: "Set the frog on a flat table, press gently on its lower back, and release to make it jump."
+      },
+      {
+        id: "tulip",
+        title: "Tulip",
+        mins: 10,
+        fin: "tulip",
+        steps: [
+          ["tulip_1", "Start cream side up. Fold both diagonals and unfold, then fold along one diagonal into a triangle."],
+          ["tulip_2", "Fold the left and right bottom corners upward at an angle to form the outer tulip petals."],
+          ["tulip_3", "Mountain-fold the bottom point backward so the base of the bloom sits flat."],
+          ["tulip_4", "Mountain-fold the sharp outer side tips slightly backward to round out the petals."],
+          ["tulip_5", "Take a second square for the stem. Fold a diagonal crease, then fold the two outer edges in to the center line."],
+          ["tulip_6", "Fold the stem in half, then fold the bottom tip upward at an angle to form the leaf before attaching the bloom."]
+        ],
+        end: "Slip the tulip bloom onto the top tip of the stem. Your tulip is ready."
+      },
+      {
+        id: "lotus",
+        title: "Lotus Flower",
+        mins: 14,
+        fin: "lotus",
+        steps: [
+          ["lotus_1", "Start cream side up. Fold all four corners neatly into the center point."],
+          ["lotus_2", "Keep the paper flat and fold all four new outer corners into the center a second time."],
+          ["lotus_3", "Fold all four corners into the center a third time to create layered petal flaps."],
+          ["lotus_4", "Flip the entire folded square over carefully so the smooth side faces up."],
+          ["lotus_5", "Fold each of the four corners partway toward the center on this back side."],
+          ["lotus_6", "Reach behind and gently peel the hidden petal flaps forward one by one around the flower."]
+        ],
+        end: "Cup and shape each ring of petals upward. Your lotus flower is ready."
+      }
+    ],
+    adv: [
+      {
+        id: "crane",
+        title: "Classic Crane",
+        mins: 25,
+        fin: "crane",
+        steps: [
+          ["crane_1", "Pre-crease both diagonals (valley) and orthogonals (mountain), then collapse into a square Preliminary Base."],
+          ["crane_2", "With the open point at the bottom, fold the front left and right lower edges in to meet the center line."],
+          ["crane_3", "Fold the top triangle down across the horizontal line, crease well, and unfold."],
+          ["crane_4", "Lift the bottom front corner all the way up while pressing the sides inward into a slender diamond (petal fold)."],
+          ["crane_5", "Turn the model over and repeat steps 2–4 on the reverse side to complete the Bird Base."],
+          ["crane_6", "Fold the lower narrow outer edges in to the center line on both front and back."],
+          ["crane_7", "Inside-reverse fold both slender lower points upward between the wings to form the neck and tail."],
+          ["crane_8", "Inside-reverse fold the tip of the neck downward to form the head, then gently open the wings."]
+        ],
+        end: "Gently pull the wings apart to puff out the crane's body. Your classic crane is ready."
+      },
+      {
+        id: "swan",
+        title: "Elegant Swan",
+        mins: 20,
+        fin: "swan",
+        steps: [
+          ["swan_1", "Start cream side up. Fold diagonally from bottom-left to top-right, crease, and unfold."],
+          ["swan_2", "Fold the two upper edges into the center diagonal crease to form a kite base."],
+          ["swan_3", "Fold those same upper sloped edges into the center line once more to make a slender neck."],
+          ["swan_4", "Fold the narrow tip down toward the base, then mountain-fold the entire model in half lengthwise."],
+          ["swan_5", "Pull the long neck point upward at an angle and pinch the base crease flat."],
+          ["swan_6", "Make an inside-reverse fold near the top of the neck to angle the head and beak forward."],
+          ["swan_7", "Turn the short rear tip slightly upward to shape the swan's tail."]
+        ],
+        end: "Curve the neck softly with your fingers so the swan stands upright. Your swan is ready."
+      },
+      {
+        id: "butterfly",
+        title: "Butterfly",
+        mins: 22,
+        fin: "butterfly",
+        steps: [
+          ["butterfly_1", "Pre-crease halves and diagonals, then collapse the square into a triangle Waterbomb Base."],
+          ["butterfly_2", "Fold the front left and right bottom corners up to meet the top peak."],
+          ["butterfly_3", "Flip the model over carefully so the smooth cream triangle faces up."],
+          ["butterfly_4", "Fold the top apex downward so its tip extends slightly past the bottom straight edge."],
+          ["butterfly_5", "Wrap that protruding tip up and over the front edge to lock the upper wings together."],
+          ["butterfly_6", "Fold the entire butterfly in half vertically along the center line."],
+          ["butterfly_7", "Pinch a narrow ridge along the center body and open the wings outward so they hold their angle."]
+        ],
+        end: "Shape the upper and lower wings gently. Your origami butterfly is ready."
+      }
+    ]
+  };
 
-renderAll();
+  /* --------------------------------------------------------------------------
+   * 4. STATE, RENDERING & INTERACTIONS
+   * -------------------------------------------------------------------------- */
+  const KEY = "orifoldmi_demo_unlocks_v1";
+  let unlocked = { basic: true, mid: false, adv: false };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved === "object") {
+      unlocked.mid = !!saved.mid;
+      unlocked.adv = !!saved.adv;
+    }
+  } catch (e) {}
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ mid: unlocked.mid, adv: unlocked.adv }));
+    } catch (e) {}
+  }
+
+  const sgd = (n) => "SGD " + n.toFixed(2);
+  const $ = (sel) => document.querySelector(sel);
+  const lockIcon = '<svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V8a5 5 0 0110 0v2h1a1 1 0 011 1v9a1 1 0 01-1 1H6a1 1 0 01-1-1v-9a1 1 0 011-1h1zm2 0h6V8a3 3 0 00-6 0v2z" fill="#243038"/></svg>';
+
+  function renderLevels() {
+    $("#levelCards").innerHTML = Object.keys(LV).map((k) => {
+      const v = LV[k];
+      const open = unlocked[k];
+      let action;
+      if (k === "basic") {
+        action = `<a class="btn btn-primary btn-sm" href="#lesson-basic">Start folding</a>`;
+      } else if (open) {
+        action = `<span class="status">&#10003; Unlocked</span> <a class="btn btn-ghost btn-sm" href="#lesson-${k}" style="margin-left:8px">Open lessons</a>`;
+      } else {
+        action = `<button class="btn btn-unlock btn-sm" type="button" data-unlock="${k}">${lockIcon} Unlock for ${sgd(v.price)}</button>`;
+      }
+
+      return `
+        <article class="level">
+          <span class="badge ${v.badge}">${v.name}</span>
+          <p class="price">${v.price ? sgd(v.price) : "Free"} <small>${v.price ? "one-time, demo" : "always"}</small></p>
+          <p>${v.blurb}</p>
+          <div>${action}</div>
+        </article>`;
+    }).join("");
+  }
+
+  function renderLessons() {
+    const keys = Object.keys(LV);
+    $("#lessonList").innerHTML = keys.map((k, i) => {
+      const v = LV[k];
+      const open = unlocked[k];
+      const act = k === "basic"
+        ? `<span class="status">Free for everyone</span>`
+        : (open
+          ? `<span class="status">&#10003; Unlocked</span>`
+          : `<button class="btn btn-unlock btn-sm" type="button" data-unlock="${k}">${lockIcon} Unlock for ${sgd(v.price)}</button>`);
+
+      const cardsHtml = L[k].map((l) => `
+        <button class="card ${open ? "" : "locked"}" type="button" data-lesson="${k}:${l.id}" aria-label="${l.title}${open ? "" : " (locked)"}">
+          ${open ? "" : `<span class="lock">${lockIcon} Locked</span>`}
+          <div class="thumb">${finalSVG(l.fin, "Finished " + l.title)}</div>
+          <h4>${l.title}</h4>
+          <div class="meta">${l.steps.length + 1} steps &middot; about ${l.mins} min</div>
+        </button>`).join("");
+
+      return `
+        <div class="band band-${k}" id="lesson-${k}">
+          <div class="wrap">
+            <div class="band-head">
+              <div>
+                <span class="lvno">Level ${i + 1} of ${keys.length}</span>
+                <h3>${k === "basic" ? "Basics" : v.name + " lessons"}</h3>
+                <p class="bd">${v.blurb}</p>
+              </div>
+              <div class="band-act">${act}</div>
+            </div>
+            <div class="cards">${cardsHtml}</div>
+          </div>
+        </div>`;
+    }).join("");
+  }
+
+  function renderAll() {
+    renderLevels();
+    renderLessons();
+  }
+
+  const ORDER = [];
+  Object.keys(LV).forEach((k) => L[k].forEach((l) => ORDER.push({ k, id: l.id, title: l.title })));
+  let pendingOpen = null;
+
+  function showList(show) {
+    $("#lessonList").style.display = show ? "" : "none";
+    $("#lessonsHead").style.display = show ? "" : "none";
+  }
+
+  function closeViewer(k, id) {
+    const v = $("#viewer");
+    v.classList.remove("open");
+    v.innerHTML = "";
+    showList(true);
+    const c = k && document.querySelector(`[data-lesson="${k}:${id}"]`);
+    if (c) {
+      c.scrollIntoView({ behavior: "smooth", block: "center" });
+      c.focus({ preventScroll: true });
+    } else {
+      $("#lessons").scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  function goTo(k, id) {
+    if (unlocked[k]) {
+      openLesson(k, id);
+    } else {
+      pendingOpen = { k, id };
+      askUnlock(k);
+    }
+  }
+
+  function navBtns(idx) {
+    const prev = ORDER[idx - 1];
+    const next = ORDER[idx + 1];
+    const cur = ORDER[idx];
+    const pb = prev
+      ? `<button class="btn btn-ghost btn-sm" type="button" data-go="${prev.k}:${prev.id}">&larr; ${prev.title}</button>`
+      : `<span></span>`;
+    const nlock = next && !unlocked[next.k];
+    const nb = next
+      ? `<button class="btn ${nlock ? "btn-unlock" : "btn-primary"} btn-sm" type="button" data-go="${next.k}:${next.id}">${nlock ? lockIcon + " " : ""}Next: ${next.title}${nlock ? " (" + LV[next.k].name + ")" : ""} &rarr;</button>`
+      : `<span></span>`;
+    const bb = `<button class="btn btn-ghost btn-sm" type="button" data-back="${cur.k}:${cur.id}">Back to lessons</button>`;
+    return `<div class="lnav">${pb}${bb}${nb}</div>`;
+  }
+
+  function openLesson(k, id) {
+    const l = L[k].find((x) => x.id === id);
+    if (!l) return;
+    const idx = ORDER.findIndex((o) => o.k === k && o.id === id);
+
+    const stepCards = l.steps.map((s, i) => `
+      <div class="step">
+        <span class="n">${i + 1}</span>
+        ${stepSVG(s[0], "Step " + (i + 1) + ": " + s[1])}
+        <p>${s[1]}</p>
+      </div>`);
+
+    stepCards.push(`
+      <div class="step final-step">
+        <span class="n">${l.steps.length + 1}</span>
+        ${finalSVG(l.fin, "Finished " + l.title)}
+        <p>${l.end}</p>
+      </div>`);
+
+    const legendHtml = `
+      <div class="legend" aria-label="Origami diagram symbols">
+        <span class="legend-item"><span class="swatch swatch-front"></span> Colored paper front</span>
+        <span class="legend-item"><span class="swatch swatch-back"></span> Cream paper back</span>
+        <span class="legend-item">
+          <svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#006A6F" stroke-width="1.8" stroke-dasharray="5 3"/></svg>
+          Valley fold (forward)
+        </span>
+        <span class="legend-item">
+          <svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#D18C27" stroke-width="1.8" stroke-dasharray="6 3 2 3"/></svg>
+          Mountain fold (behind)
+        </span>
+      </div>`;
+
+    const v = $("#viewer");
+    v.innerHTML = `
+      <nav class="crumb" aria-label="Breadcrumb">
+        <button class="lk" type="button" data-back="${k}:${id}">Lessons</button>
+        <span aria-hidden="true">&rsaquo;</span>
+        <span>${LV[k].name}</span>
+        <span aria-hidden="true">&rsaquo;</span>
+        <strong>${l.title}</strong>
+      </nav>
+      <div class="v-head">
+        <div>
+          <span class="badge ${LV[k].badge}">${LV[k].name}</span>
+          <h3 style="margin:0 0 4px">${l.title}</h3>
+          <div class="meta">${l.steps.length + 1} steps &middot; about ${l.mins} min &middot; any square sheet</div>
+        </div>
+      </div>
+      ${legendHtml}
+      <div class="steps">${stepCards.join("")}</div>
+      <p class="note">Tip: Crease cleanly with a fingernail or wooden ruler before moving to the next step. Solid teal arrows show the direction of each fold.</p>
+      ${navBtns(idx)}`;
+
+    showList(false);
+    v.classList.add("open");
+    $("#lessons").scrollIntoView({ behavior: "smooth" });
+    v.focus({ preventScroll: true });
+  }
+
+  /* Unlock Dialog Logic (no alert/confirm used) */
+  const dlg = $("#dlg");
+  let pending = null;
+
+  function askUnlock(k) {
+    pending = k;
+    const v = LV[k];
+    $("#dlgTitle").textContent = "Unlock " + v.name + " (demo)";
+    $("#dlgAmt").textContent = sgd(v.price) + " one-time";
+    if (typeof dlg.showModal === "function") {
+      dlg.showModal();
+    } else {
+      finishUnlock();
+    }
+  }
+
+  function finishUnlock() {
+    if (!pending) return;
+    unlocked[pending] = true;
+    save();
+    const n = LV[pending].name;
+    pending = null;
+    renderAll();
+    toast(n + " unlocked (demo). Enjoy the lessons!");
+    if (pendingOpen) {
+      const p = pendingOpen;
+      pendingOpen = null;
+      openLesson(p.k, p.id);
+    }
+  }
+
+  $("#dlgOk").addEventListener("click", () => {
+    dlg.close();
+    finishUnlock();
+  });
+
+  $("#dlgCancel").addEventListener("click", () => {
+    pending = null;
+    pendingOpen = null;
+    dlg.close();
+  });
+
+  dlg.addEventListener("click", (e) => {
+    if (e.target === dlg) {
+      pending = null;
+      pendingOpen = null;
+      dlg.close();
+    }
+  });
+
+  let tt;
+  function toast(m) {
+    const t = $("#toast");
+    t.textContent = m;
+    t.style.display = "block";
+    clearTimeout(tt);
+    tt = setTimeout(() => {
+      t.style.display = "none";
+    }, 3200);
+  }
+
+  document.addEventListener("click", (e) => {
+    const u = e.target.closest("[data-unlock]");
+    if (u) {
+      pendingOpen = null;
+      askUnlock(u.dataset.unlock);
+      return;
+    }
+    const g = e.target.closest("[data-go]");
+    if (g) {
+      const [k, id] = g.dataset.go.split(":");
+      goTo(k, id);
+      return;
+    }
+    const b = e.target.closest("[data-back]");
+    if (b) {
+      const [k, id] = b.dataset.back.split(":");
+      closeViewer(k, id);
+      return;
+    }
+    const c = e.target.closest("[data-lesson]");
+    if (c) {
+      const [k, id] = c.dataset.lesson.split(":");
+      goTo(k, id);
+    }
+  });
+
+  $("#resetDemo").addEventListener("click", () => {
+    unlocked = { basic: true, mid: false, adv: false };
+    save();
+    $("#viewer").classList.remove("open");
+    $("#viewer").innerHTML = "";
+    showList(true);
+    renderAll();
+    toast("Demo unlocks reset.");
+  });
+
+  const tt2 = $("#toTop");
+  window.addEventListener("scroll", () => {
+    tt2.style.display = window.scrollY > 500 ? "block" : "none";
+  }, { passive: true });
+
+  tt2.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  renderAll();
 })();
 </script>
-  <script src="//code.tidio.co/fpadhpyxszxkj84cpnycsho5osebgurj.js" async></script>
+    <script src="//code.tidio.co/fpadhpyxszxkj84cpnycsho5osebgurj.js" async></script>
 </body>
 </html>
